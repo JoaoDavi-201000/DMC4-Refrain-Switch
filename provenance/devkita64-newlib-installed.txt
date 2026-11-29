@@ -1,0 +1,36 @@
+%NAME%
+devkita64-newlib
+
+%VERSION%
+4.6.0.20260123-4
+
+%BASE%
+devkita64-newlib
+
+%DESC%
+devkitA64 newlib
+
+%URL%
+
+
+%ARCH%
+any
+
+%BUILDDATE%
+1771522638
+
+%INSTALLDATE%
+1788739369
+
+%PACKAGER%
+Dave Murphy <davem@devkitpro.org>
+
+%SIZE%
+9288119
+
+%REASON%
+1
+
+%VALIDATION%
+pgp
+

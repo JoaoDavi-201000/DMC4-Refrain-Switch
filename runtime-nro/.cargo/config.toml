@@ -1,0 +1,39 @@
+# Nintendo Switch requires newlib-backed std. The upstream freestanding target
+# omits the Unix/newlib configuration used by Rust's std and libc.
+[target.aarch64-nintendo-switch-dmc4]
+linker = "aarch64-none-elf-gcc"
+rustflags = [
+    "-Z", "unstable-options",
+    "-C", "target-cpu=cortex-a57",
+    "--cfg", "target_family=\"unix\"",
+    "--cfg", "target_env=\"newlib\"",
+    "--cfg", "unix",
+    "-A", "explicit_builtin_cfgs_in_flags",
+    "-Z", "has-thread-local=false",
+    "-C", "link-arg=-specs=/opt/devkitpro/libnx/switch.specs",
+    "-C", "link-arg=-specs=/opt/devkitpro/devkitA64/aarch64-none-elf/lib/sysbase.specs",
+    "-C", "link-arg=-Wl,--start-group",
+    "-C", "link-arg=-lnx",
+    "-C", "link-arg=-lsysbase",
+    "-C", "link-arg=-lEGL",
+    "-C", "link-arg=-lGLESv1_CM",
+    "-C", "link-arg=-lglapi",
+    "-C", "link-arg=-ldrm_nouveau",
+    "-C", "link-arg=-lopenal",
+    "-C", "link-arg=-lc",
+    "-C", "link-arg=-lm",
+    "-C", "link-arg=-lstdc++",
+    "-C", "link-arg=-lgcc",
+    "-C", "link-arg=-Wl,--end-group",
+    "-C", "link-arg=-Wl,--allow-multiple-definition",
+    "-C", "link-arg=-Wl,--no-keep-memory",
+    "-L", "native=/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic",
+    "-L", "native=/opt/devkitpro/portlibs/switch/lib",
+    "-L", "native=/opt/devkitpro/libnx/lib",
+]
+
+[env]
+CARGO_CFG_TARGET_ENV = { value = "newlib", force = true }
+CC_aarch64_nintendo_switch_dmc4 = "aarch64-none-elf-gcc"
+CXX_aarch64_nintendo_switch_dmc4 = "aarch64-none-elf-g++"
+AR_aarch64_nintendo_switch_dmc4 = "aarch64-none-elf-ar"

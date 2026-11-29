@@ -1,0 +1,137 @@
+{
+  "parent_source_zip_sha256": "339e41b1e0684f008ce53f02c38a8e8b63283730e5c5d57c7260d6e63afd32f2",
+  "changes": [
+    {
+      "path": "CANDIDATE_008_TO_008R1_CHANGELOG.md",
+      "before_sha256": null,
+      "after_sha256": "c4569d50a446a6a5d88026fd27cc1af3b4e29d02fedb76deac418ac096a67721"
+    },
+    {
+      "path": "README_TESTE_008R1_PT-BR.md",
+      "before_sha256": null,
+      "after_sha256": "8fb41ea24dc00a912187539e0e0b23be838f2401f7c687b5e9f5d423894de256"
+    },
+    {
+      "path": "build.rs",
+      "before_sha256": "872863aeb6a2dac3b3930ab608d42c17351f381e7b18622a53d00501265277ba",
+      "after_sha256": "b0fbc23faa365d6c805782938e677fb8fa7f783ca7e2f4abcd612b22e3de9033"
+    },
+    {
+      "path": "scripts/build-switch-wsl.sh",
+      "before_sha256": "8aff6e2379e3bc96869c64c1b1cb511c494ac45f934d229ad9fc1cf907dd93bb",
+      "after_sha256": "62b8df707158cfb2185b827b857d496e3bb2bc6a109759be6859350f00203a4e"
+    },
+    {
+      "path": "scripts/test-host-wsl.sh",
+      "before_sha256": "4bc0d87e6f02bace14de7410141bd888cb549d8731232479477a3df609c273c6",
+      "after_sha256": "653e22f351ed681ef1880152c36f92be83652ebe81155a765288a17de4a245a8"
+    },
+    {
+      "path": "scripts/test-switch-early-log.c",
+      "before_sha256": "a77ac81207b40a6c4ae6d328a32a079073019507772a4f09b875abc7ccfe702c",
+      "after_sha256": "4dbcd0938e8e279fdd6e922f01dc41d5d2dcea32f287207974339ea0a3e9387d"
+    },
+    {
+      "path": "src/bin.rs",
+      "before_sha256": "149ef42679c50f1f70bd4b65103d1a1e71bf7f9e4321da6afcf63defb76d4445",
+      "after_sha256": "86da3f926b7e8811fbe48c4cbd15515f6977ac3e43be76b432333352aaae91dc"
+    },
+    {
+      "path": "src/cpu.rs",
+      "before_sha256": "b0c09ce5f739de28aed0abcd230bf931ed94987d1fde00bb2ebee2303719eff5",
+      "after_sha256": "94195f47ba690c632d2684556f961e028099ce2177f36b94fa80ca45adb87c30"
+    },
+    {
+      "path": "src/cpu/dynarmic_wrapper/build.rs",
+      "before_sha256": "19e34fa1432194d7215c81743b2a976df186e107f0abe7d2647de7e01327576a",
+      "after_sha256": "2b3b58507c02ef1c84962594432837101835a26a515e017ead43e9742cfcba1d"
+    },
+    {
+      "path": "src/cpu/dynarmic_wrapper/hotfix008r1_features.hpp",
+      "before_sha256": null,
+      "after_sha256": "ef5a2d9e748d8ff5ce8796cae95cb761a4448238bd49d706335851269404a6e0"
+    },
+    {
+      "path": "src/cpu/dynarmic_wrapper/lib.cpp",
+      "before_sha256": "baa773cf15e5453358010e509dc5856e8330b9133ec65d8b3af49ae4f0a372e6",
+      "after_sha256": "972ef7b564ceb1bbb698eacffdace66b4688a8e1568fef87256d04bf839e4659"
+    },
+    {
+      "path": "src/cpu/hotfix008r1_tests.rs",
+      "before_sha256": null,
+      "after_sha256": "5527c257b58ff4d3d8e10b9d2dcacb926d7b131ecf73e7549d0f6d1632539b03"
+    },
+    {
+      "path": "src/cpu/sparse008_tests.rs",
+      "before_sha256": "9a8d1e20fa87d5b99d165311e735c4a97790834fd55d79a8c36d1e05466508c0",
+      "after_sha256": "3bc40fa12dc4ed7bf01f715cb7dba196cf66675612030ed303cea3872cc15932"
+    },
+    {
+      "path": "src/environment.rs",
+      "before_sha256": "cf3f8d12c22d014ed0254e57fe9c197314ceee2e45511292e837c27b85589b74",
+      "after_sha256": "5eb462dcde5d158331824847962c34fef94100fdd6a07561202c79e791ac6611"
+    },
+    {
+      "path": "src/frameworks/foundation/ns_timer.rs",
+      "before_sha256": "a9165e9b65f988f77e8ab5327017210a0d67664a67e8b656345d877922ee8ed1",
+      "after_sha256": "b0ec39f4348519f257f88016fd1781fc926df642871c9692a0f9be23a6117399"
+    },
+    {
+      "path": "src/frameworks/uikit/dmc4_bridge.rs",
+      "before_sha256": "7f9b0d7de2a350c999057882397f27c9b2fbe23133be9b3097af089eb0096478",
+      "after_sha256": "a21c41db0b9eb59f6bb9bea7ee500cf0003d75287aba86bbc0293b44afd69bc4"
+    },
+    {
+      "path": "src/frameworks/uikit/dmc4_input.rs",
+      "before_sha256": "345480938d5c7b81d412001e0015b2c6ad49fac72942a2c080d3fdfa8fb22747",
+      "after_sha256": "a3ec8f2a7c07c1a958bf24685ee6653e0474bd40aefdce7bbb93ce697671b4b6"
+    },
+    {
+      "path": "src/hotfix008r1.rs",
+      "before_sha256": null,
+      "after_sha256": "4b0d5d8061214a52685837d74761cd0d7b1c233ce255c26327f31fb8e8b12321"
+    },
+    {
+      "path": "src/lib.rs",
+      "before_sha256": "b1b7aa586d740f1e0be8f76766eae3b6ce8eca8e3733fb1e15662d2f4e24ccf2",
+      "after_sha256": "7e8310cafbe9c73da8f767cb1236fa6d62b6997682c7b08463ad437992f72265"
+    },
+    {
+      "path": "src/log.rs",
+      "before_sha256": "b7fd6fb8b8918dacba46892103bc65e4bf719c806ddceaf73fa62e110ac53881",
+      "after_sha256": "09fa95ea395eb133fc372f5b9fb346061304e9355c94f831346ab0b35b4808e2"
+    },
+    {
+      "path": "src/mem.rs",
+      "before_sha256": "da77d5eddc6f053e460c5ebbd38e506a47ac778b64d68488b5f6ade9f3c25039",
+      "after_sha256": "387787fa1c23367713cde46096eb2b17520ce970d00b37cdfd6d84c8c755e9ff"
+    },
+    {
+      "path": "src/mem/host.rs",
+      "before_sha256": "43ce8b4d61f6f61f249aa1e267c8e17cc7c60d3875892f71b509acc6b4c30cc7",
+      "after_sha256": "6814fa025491c47c80a5d0706cf81de50290af1d9adcef63a65e205eead7047f"
+    },
+    {
+      "path": "src/performance008.rs",
+      "before_sha256": "093b3183697c76f4dc9de4e81721620c3b77bafd9b1311ace392d50669d0fe6c",
+      "after_sha256": "c1b3975c0ab5f75fbac2d8e6b8fdfaf5ec887370727d2305a7637f09a106e72a"
+    },
+    {
+      "path": "src/switch_early_log.c",
+      "before_sha256": "d30b6c507db2763c880b192c2476dd563fadbdb6922a8ccbca951c25ecc58cf8",
+      "after_sha256": "54c07e9bc43725d07d58e201592a8b4a95174bfa7bdaacbf3264fd59e032be34"
+    },
+    {
+      "path": "vendor/dynarmic/src/dynarmic/backend/arm64/address_space.cpp",
+      "before_sha256": "32fb4740f0db2a5072fe7d265056ad03db2db45413e26e0f95e19559cc2623f4",
+      "after_sha256": "77c394611b399bf450d46add6e017d099709a36135561d33a42893a237c2fea3"
+    },
+    {
+      "path": "vendor/dynarmic/src/dynarmic/backend/arm64/emit_arm64_a32.cpp",
+      "before_sha256": "13ddbe7e21ba39a9d330a8936efd700513f1e81a6a5eec6fbc10581ce565cb02",
+      "after_sha256": "c19c089ad5bee702a92ed433d4f673096b9a7745606b610b8e8db1807d527db5"
+    }
+  ],
+  "exact008_original_preserved": true,
+  "unchanged_files": 5427
+}

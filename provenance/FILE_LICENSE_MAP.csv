@@ -1,0 +1,38 @@
+﻿Path / Pattern,Component,Provenance,License,Obligation / Status
+runtime-nro/LICENSE,touchHLE runtime source license text,touchHLE,MPL-2.0,Preserve verbatim
+runtime-nro/src/** (upstream/modified touchHLE),touchHLE source + port modifications,touchHLE + port contributors,MPL-2.0,Preserve upstream notices; MPL source availability
+runtime-nro/new Switch/DMC4 source files,new port runtime source,port contributors,MPL-2.0 recommended,Use truthful copyright holder; SPDX recommended
+runtime-nro/vendor/dynarmic/**,Dynarmic,Dynarmic authors,0BSD,Except nested externals
+runtime-nro/vendor/dynarmic/externals/oaknut/**,Oaknut,Oaknut authors,MIT,Preserve MIT notice
+runtime-nro/vendor/dynarmic/externals/mcl/**,mcl,mcl authors,MIT,Preserve MIT notice
+runtime-nro/vendor/dynarmic/externals/robin-map/**,robin-map,upstream authors,MIT,Preserve MIT notice
+runtime-nro/vendor/dynarmic/externals/xbyak/**,Xbyak,MITSUNARI Shigeo et al.,BSD-3-Clause-style,Preserve notice/non-endorsement
+runtime-nro/vendor/dynarmic/externals/catch/**,Catch,upstream authors,BSL-1.0,Preserve license
+runtime-nro/vendor/dynarmic/externals/biscuit/**,biscuit,upstream authors,MIT,Preserve license
+runtime-nro/vendor/dynarmic/externals/fmt/**,fmt,upstream authors,MIT,Preserve license
+runtime-nro/vendor/dynarmic/externals/zycore/**,Zycore,upstream authors,MIT,Preserve license
+runtime-nro/vendor/dynarmic/externals/zydis/**,Zydis,upstream authors,MIT,Preserve license
+runtime-nro/vendor/SDL/**,SDL2,SDL authors,Zlib,Altered source must be plainly marked; nested exceptions apply
+runtime-nro/vendor/SDL/src/hidapi/**,HIDAPI nested in SDL,HIDAPI authors,Alternative license choices (BSD-style / original / GPL-3.0),Preserve license set; do not mislabel as SDL Zlib only
+runtime-nro/vendor/SDL/src/video/yuv2rgb/**,SDL nested yuv2rgb,upstream authors,BSD-3-Clause,Preserve notice
+runtime-nro/vendor/SDL/Xcode-iOS/Demos/data/bitmapfont/**,bitmap-font demo asset,Marc Russell,CPL-1.0,Not a runtime input; retain bundled license if source retained
+runtime-nro/vendor/openal-soft/** core,OpenAL Soft,OpenAL Soft authors,LGPL-2.0-or-later,Headers grant v2 or later; preserve COPYING and notices
+runtime-nro/vendor/openal-soft/utils/** selected utilities,OpenAL Soft utilities,upstream authors,GPL-2.0-or-later where file notice says so,File-specific license controls
+runtime-nro/vendor/PVRTDecompress/**,PVRT decompressor,Imagination Technologies,MIT,Preserve notice
+runtime-nro/vendor/stb/**,stb,stb authors,MIT OR Public Domain style grant per upstream,Preserve bundled license
+runtime-nro/vendor/switch-corosensei/**,Switch-local corosensei fork,Amanieu d'Antras + modifiers,MIT OR Apache-2.0,Preserve both license texts and modification provenance
+runtime-nro/vendor/switch-libc/**,Switch-local libc fork,Rust libc contributors + modifiers,MIT OR Apache-2.0,Preserve both license texts and modification provenance
+runtime-nro/touchHLE_fonts/**,Liberation / Noto fonts,respective font authors,OFL-1.1,Preserve font license files
+runtime-nro/touchHLE_dylibs/**,touchHLE support dylibs,respective upstream authors,Multiple,Preserve README and COPYING.*
+forwarder-nsp/source/main.c,Modified Sphaira hbl/nx-hbloader loader,nx-hbloader Authors + modifiers,ISC,Preserve nx-hbloader copyright/ISC notice
+forwarder-nsp/source/trampoline.s,Sphaira hbl/nx-hbloader loader,nx-hbloader Authors,ISC,Exact pinned upstream file
+forwarder-nsp/hbl.json,Modified hbl configuration,Sphaira/nx-hbloader-derived,ISC,Derived from hbl component
+forwarder-nsp/upstream/nro.cpp,Sphaira reference source,Sphaira authors,GPL-3.0-only,Exact pinned upstream copy
+forwarder-nsp/upstream/owo.cpp,Sphaira reference source,Sphaira authors,GPL-3.0-only,Exact pinned upstream copy
+forwarder-nsp/upstream/nca.hpp,Sphaira reference source,Sphaira authors,GPL-3.0-only,Exact pinned upstream copy
+forwarder-nsp/build_nsp.py,Sphaira-derived forwarder packer,Sphaira authors + port modifiers,GPL-3.0-only,Corrected to GPL-3.0-only in this release
+forwarder-nsp/verify_nsp.py,Independent port verifier (per supplied description),port contributors,GPL-3.0-or-later currently declared,May remain if wholly original/intentionally granted
+forwarder-nsp/test_package.py,Port package test,port contributors,GPL-3.0-or-later currently declared,May remain if wholly original/intentionally granted
+forwarder-nsp/test_hidden_entry.py,Port test,port contributors,GPL-3.0-or-later currently declared,May remain if wholly original/intentionally granted
+forwarder-nsp/build-loader.sh / release metadata,Port build/configuration,port contributors,MPL-2.0 recommended if original,Does not override licenses of inputs
+runtime-nro/switch/assets/icon.jpg,DMC4-derived character artwork,Capcom/rightsholder presumed unless permission shown,UNRESOLVED / proprietary,UNRESOLVED / USER_ACCEPTED_RISK; user elected to retain icon unchanged

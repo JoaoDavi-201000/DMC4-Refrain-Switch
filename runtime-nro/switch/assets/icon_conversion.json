@@ -1,0 +1,19 @@
+{
+  "source": "External user-provided DMC4_Refrain_Cover_Source.png (not distributed)",
+  "source_sha256": "9f733d6eb0543bacd9bf9a6c33ed0505789fbee0f803795bf25842f090074814",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "converted": "switch/assets/icon.jpg",
+  "converted_sha256": "678f20b0241929c7ac74f7c7f80f4b81293bc85937273c7981cea1ba1c9d293d",
+  "format": "JPEG baseline RGB",
+  "dimensions": [
+    256,
+    256
+  ],
+  "bytes": 66695,
+  "operation": "Pillow12.2.0 RGB -> LANCZOS resize256x256 -> JPEGquality95 subsampling0; no crop, no redraw, no source mutation",
+  "rights_status": "UNRESOLVED / USER_ACCEPTED_RISK",
+  "software_license_applies": false
+}

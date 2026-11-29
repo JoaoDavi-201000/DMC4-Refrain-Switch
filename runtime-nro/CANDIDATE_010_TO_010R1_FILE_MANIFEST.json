@@ -1,0 +1,91 @@
+{
+  "parent_zip_sha256": "c90e64d38fd0e91c235fa6b2c5fc42e18e68ca9b5e7258939c11a8969cda2e9c",
+  "changes": [
+    {
+      "path": "CANDIDATE_010_TO_010R1_CHANGELOG.md",
+      "before_sha256": null,
+      "after_sha256": "4c4c187ab547ab2510563cd51b1d5f20a601feb48a903c5cf6336c4758d051ad"
+    },
+    {
+      "path": "MENU010R1_MATRIX.md",
+      "before_sha256": null,
+      "after_sha256": "e36d0062de670005e9e542c843696b5aa6d323b85a38e84ab4d73db07eac93b5"
+    },
+    {
+      "path": "README_TESTE_010R1_PT-BR.md",
+      "before_sha256": null,
+      "after_sha256": "74250f60457d8214260f47543ca5b83e21a3c9c36e79ae32b1a9e8f56631ca67"
+    },
+    {
+      "path": "scripts/build-switch-wsl.sh",
+      "before_sha256": "33ce124859357e3ddf6bb40819f4ea2238519e85ad2f1d478ec54d84059a3294",
+      "after_sha256": "c8b0357d4a48c4be0016a82ada7d9f620acadec62f3b7b9f7793dcf2d3ec88ff"
+    },
+    {
+      "path": "scripts/test-host-wsl.sh",
+      "before_sha256": "17802fb8bd63b7a8177c047ba05f8a0747ba622b4627b7800db72bf8037a93d1",
+      "after_sha256": "f07bd45295b4ac870f09d3bd3b886fe5841f21e6acc8e3e953b45bbe5a74528e"
+    },
+    {
+      "path": "scripts/test-switch-early-log.c",
+      "before_sha256": "c67e830bcfcf5b264ea2db50f22772195c6bd7dfea4fcd1ae8d3285c39219e1f",
+      "after_sha256": "df9ae7428f819d30e8dd85e4a7b220b976bfaae81238c8afaa24e0c87bbc6f1a"
+    },
+    {
+      "path": "src/bin.rs",
+      "before_sha256": "ffaf4a91336358bc0b19bdf49e9c0eec241d964320ae8be96f86efdd7d8b571e",
+      "after_sha256": "6dc95078cb6bb8eb33bc931b66b1d7fa7c16263815289a0d5f30e7a1ff2ebd44"
+    },
+    {
+      "path": "src/frameworks/uikit.rs",
+      "before_sha256": "449f8c56f39551682f6609a201e3d7df92c78c18d8cb37f8f250b3859844581a",
+      "after_sha256": "66dcfd97cc22fe1e294ca43e569bf4edacaa797cbd9b737b6973915615dc548d"
+    },
+    {
+      "path": "src/frameworks/uikit/console010r1.rs",
+      "before_sha256": null,
+      "after_sha256": "4b737e5f14b252282c0e2b5108c1b4d537219606a265acbb02e1e9b42f98eee8"
+    },
+    {
+      "path": "src/frameworks/uikit/dialog010r1.rs",
+      "before_sha256": null,
+      "after_sha256": "4437b0a0bde0413f2c27a12dc2845d8d7b485e475d3ca76d68df6b04fcd3538c"
+    },
+    {
+      "path": "src/frameworks/uikit/dmc4_bridge.rs",
+      "before_sha256": "6ba12b4d64a363a102f14150fae4cef8b1bcbcad8e27a7745301320e8dbffe54",
+      "after_sha256": "ef04f184ae6d073f9f186e8a068d430057f81b9439be4e41d96a9476e86062c5"
+    },
+    {
+      "path": "src/frameworks/uikit/dmc4_input.rs",
+      "before_sha256": "db3623c7dc593e386f3f063ffacf248f705fc29dee79b2e317019b0e572b21a6",
+      "after_sha256": "8c461d1bbc675cad011120723785a8721813d7d935cb51d27c1785766a1ea1d8"
+    },
+    {
+      "path": "src/frameworks/uikit/menu009.rs",
+      "before_sha256": "b5cf6210a4319b0cfe7d353983fd8fcc731ee849a98e5246f97ba5f23d452c30",
+      "after_sha256": "8d49baead8debf5a9ba072cd40fc01b672dde23a0656f4fb0f1bc190771448f6"
+    },
+    {
+      "path": "src/frameworks/uikit/options010r1.rs",
+      "before_sha256": null,
+      "after_sha256": "ffb603384500d3bad1ace2e6397e326aa0f8913666413d06c92f6614ba39c83e"
+    },
+    {
+      "path": "src/hang010.rs",
+      "before_sha256": "042ef3935982621c73207060916420b0962658cbe2dba7cf595908c258fc7925",
+      "after_sha256": "2587311f288647493ed078f50767cf4d6e60bad8d45f4dae99ca77f0e1bd2be8"
+    },
+    {
+      "path": "src/log.rs",
+      "before_sha256": "7e6c07dda4a07e4d0bd500b0ada3e1128ffa1880f5fe6e25aa5986c0a21c22f2",
+      "after_sha256": "e10e719eee03e792c8393e838c96b83e674ff7340e89c3130eea731ec64b3db0"
+    },
+    {
+      "path": "src/switch_early_log.c",
+      "before_sha256": "6de98b6f614072a0d8c8c9d04b40042a04eeeaba590fe14130ac63e3e9ad46fe",
+      "after_sha256": "7f360923139672e02c5b61a72ae580424204adfb83f4e7a0bbbbcc9329eaecda"
+    }
+  ],
+  "exact010_preserved": true
+}

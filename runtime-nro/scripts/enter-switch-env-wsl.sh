@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+export DMC4_WORK="${DMC4_WORK_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/.build}"
+export TMPDIR="$DMC4_WORK/tmp"
+export CARGO_HOME="${CARGO_HOME:-$DMC4_WORK/cache/cargo}"
+export RUSTUP_HOME="${RUSTUP_HOME:-$DMC4_WORK/cache/rustup}"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$DMC4_WORK/cargo-target-host}"
+export DEVKITPRO="${DEVKITPRO:-/opt/devkitpro}"
+export DEVKITA64="$DEVKITPRO/devkitA64"
+export PATH="$CARGO_HOME/bin:$DEVKITA64/bin:$DEVKITPRO/tools/bin:$PATH"
+mkdir -p "$TMPDIR" "$CARGO_HOME" "$RUSTUP_HOME" "$CARGO_TARGET_DIR"

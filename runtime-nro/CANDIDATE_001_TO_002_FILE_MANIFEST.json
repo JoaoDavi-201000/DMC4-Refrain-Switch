@@ -1,0 +1,144 @@
+{
+  "baseline_zip_sha256": "e19d29dbf2b9e18afd501fd2d88a6494fbddc1cd2d61cad820ff3e99c83b9772",
+  "changes": [
+    {
+      "path": ".cargo/config.toml",
+      "before_sha256": "7751a23332df8187c9b275f6c358f8ef039e002ef83a665c580c554b4e9770f5",
+      "after_sha256": "7d85fb49ec9bfa01d4f72854b6ebe0595a12541bf514d43dfcf95fe724fef85f",
+      "change": "modified"
+    },
+    {
+      "path": "CANDIDATE_001_TO_002_CHANGELOG.md",
+      "before_sha256": null,
+      "after_sha256": "9875c12ead663a1df6305565fa8e6bdbf34d707e09c9b68ed305d3023bae7d77",
+      "change": "added"
+    },
+    {
+      "path": "README_TESTE_002_PT-BR.md",
+      "before_sha256": null,
+      "after_sha256": "8fb28f5ee4114f093c51c6d3ea2153bab8a0c51f152470cedcc434c5350cc1e7",
+      "change": "added"
+    },
+    {
+      "path": "SWITCH_CHANGELOG.md",
+      "before_sha256": "1a870455a514a3d6e146c26d8c39372ef8a3bdb27d2e761c9225a4ce8b66fe8d",
+      "after_sha256": "3da15f2cd2d4052a7b349c71d5af5eb3d110f26180489f3a31c6461f21e900a2",
+      "change": "modified"
+    },
+    {
+      "path": "SWITCH_PORT_README.md",
+      "before_sha256": "804c85fbc67e3a555fcc2f7c696737f129441df46dbb1b796fd179edfbc7c98f",
+      "after_sha256": "f5255947901247f95fab1f18ecac68e04da9d0652fd7240247680b6118193283",
+      "change": "modified"
+    },
+    {
+      "path": "scripts/build-switch-wsl.sh",
+      "before_sha256": "51ced7be1b071bdac047b656eb6fcfd7366f30e227cc54fc9005109a6d44d5ed",
+      "after_sha256": "c744e3df4a51bb6728190e85b0bd04e4df3c3ba36b671d80aac6bcf2432a2fd8",
+      "change": "modified"
+    },
+    {
+      "path": "scripts/native-tls-probe.c",
+      "before_sha256": null,
+      "after_sha256": "046ad03b7bee555bff10bebf17f8121608ca3f65a7b9eac8b4f93a94e47b5181",
+      "change": "added"
+    },
+    {
+      "path": "scripts/verify-switch-tls.py",
+      "before_sha256": null,
+      "after_sha256": "a5f64e21dbf57d1164ec8a06e260b37987df225939508bfd714693ba15b71de7",
+      "change": "added"
+    },
+    {
+      "path": "src/audio/openal.rs",
+      "before_sha256": "1b34b9c1e27eb633c427a04568508254116940c7ccf2305a7dd7b9c88da841bc",
+      "after_sha256": "cfcd033a2c67902510dee7c0d9e5fa480d26d56fdf139ccab457f5870f6b130b",
+      "change": "modified"
+    },
+    {
+      "path": "src/bin.rs",
+      "before_sha256": "1e38d152ee4336d442d1a1cb22328b5708d12e4805fb993156c9ac774fcd9777",
+      "after_sha256": "3095cf890f93a8a52507f0178555a77a5770a7b570e158f14c768bbc2845c1d8",
+      "change": "modified"
+    },
+    {
+      "path": "src/cpu.rs",
+      "before_sha256": "5cd733a26cad76b23cb4b63ede7026e219134f22406a80f7ab69df0c6083ad85",
+      "after_sha256": "63578a201ded7f226e189e9f7dd508cc5bee48545d0b403a56abdc26980ba580",
+      "change": "modified"
+    },
+    {
+      "path": "src/cpu/dynarmic_wrapper/build.rs",
+      "before_sha256": "444d4153d22cac144e505f8beb9da731c3a934902e997e17826be5b657537b81",
+      "after_sha256": "d20d9e1ef70090eb6d74e9ad0f7ad11fc6b35c342a3db97d4cf9fb27e40f5b63",
+      "change": "modified"
+    },
+    {
+      "path": "src/cpu/dynarmic_wrapper/lib.cpp",
+      "before_sha256": "3f918b7a65037c7d4f8f7d7fe3ca5d97bf43d2268ba7a67b4348ffa74bd5d809",
+      "after_sha256": "93e21da36278499c14e580ddfa76fb23a30618ceab26951fff803bcbc60b8a37",
+      "change": "modified"
+    },
+    {
+      "path": "src/environment.rs",
+      "before_sha256": "8188107888210f9a9d33d9334b2656626a8632a9adda3a3863124780a640ae03",
+      "after_sha256": "87cd72520d5c650c4f2a5dfad287fc8eb2e2002f587d5433fa6a869da7f8c7ad",
+      "change": "modified"
+    },
+    {
+      "path": "src/gles.rs",
+      "before_sha256": "dee15246eb7cda09b37ee9cd137c6a0eeedbd57948f95ca9f905db780eab1945",
+      "after_sha256": "64b7052415c06eb117744bfc91cd91c2cd248c3b73a018c52af6863bba41ddc6",
+      "change": "modified"
+    },
+    {
+      "path": "src/gles/gles1_native.rs",
+      "before_sha256": "793200393f1b6b6bf3b84e9077cb8e8bb7969a15e0555b889331d30bcc9e104b",
+      "after_sha256": "b864f80ac772d756fce85065a0cae9afa0d21ff700a76e8d45b024289e861663",
+      "change": "modified"
+    },
+    {
+      "path": "src/image/stb_image_wrapper/build.rs",
+      "before_sha256": "e6fff5b594664789d13b2175dd0a8274031a653b6109ebf11df38cff11dcc488",
+      "after_sha256": "1a6126450fb53a400c5511db37029fc9e387da068e04c2fb0f44efa6fafba98d",
+      "change": "modified"
+    },
+    {
+      "path": "src/lib.rs",
+      "before_sha256": "bb43c6c230da07b25c95de685e56f16443284d183815febc6042a3e6b891526d",
+      "after_sha256": "400224ab5f16a9366645cc62ec124ae541f88fdf382df5494db82b0d17313bba",
+      "change": "modified"
+    },
+    {
+      "path": "src/log.rs",
+      "before_sha256": "b2c06cdfcf3f7181ac4c25442798da661cb18a9d492fb70a959ad3df4f872b22",
+      "after_sha256": "85dbff1ea2c7764a472a13a6b83e1e76bb0a5932289058346675144824b32c10",
+      "change": "modified"
+    },
+    {
+      "path": "src/mem/host.rs",
+      "before_sha256": "4220379b9a63b8f5cdb763cf39ca0cbffcc545ec2578c6d1c6fbe9ed7d2870ed",
+      "after_sha256": "fb88cdac654bc27fef3e0bff7aa3641c61568581708ecdcca6a07275e53ad498",
+      "change": "modified"
+    },
+    {
+      "path": "src/window.rs",
+      "before_sha256": "f8e61405a87ae3a80901ac5a321d1f5a61596f11b1910f566831de231fd55876",
+      "after_sha256": "7aac4e1128222a066a3136fa088285ea3d4f11d82aef1796b025d779986ca43c",
+      "change": "modified"
+    },
+    {
+      "path": "vendor/dynarmic/externals/oaknut/include/oaknut/code_block.hpp",
+      "before_sha256": "5193a36449dde265a52d1a54e3f8cba1c8746348d3e186045368c62b7187a80e",
+      "after_sha256": "4a5d316cd8077f47f2514ab49203cf67c6ea41435479bd36699a53a8b455cb3d",
+      "change": "modified"
+    }
+  ],
+  "unchanged_files": 4974,
+  "excluded_self_describing_files": [
+    "CANDIDATE_001_TO_002_FILE_MANIFEST.json",
+    "SOURCE_REVISION.json"
+  ],
+  "stb_original_decoder_preserved": true,
+  "note": "Final exact files, not a Git clean-tree claim. Native external libraries are tracked separately in SOURCE_REVISION.json."
+}

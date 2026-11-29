@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "pinned_recipe_commit": "f103fe88e37180ecd0b7a9173b52b7580a54f71a",
+  "files": [
+    {
+      "path": "third-party-source/newlib-4.6.0.20260123-4.patch",
+      "source_url": "https://raw.githubusercontent.com/devkitPro/buildscripts/refs/tags/devkitA64_r29.2/patches/newlib-4.6.0.20260123-4.patch",
+      "sha256": "6d5aba4356553c727765c98e7553d3784f31d361c856e220ef27cc26353fb88f",
+      "recipe_checksum_matched": true
+    },
+    {
+      "path": "third-party-source/switch-mesa-20.1.0-5.patch",
+      "source_url": "https://raw.githubusercontent.com/devkitPro/pacman-packages/f103fe88e37180ecd0b7a9173b52b7580a54f71a/switch/mesa/switch-mesa-20.1.0-5.patch",
+      "sha256": "950f93d3e5b6ae9c5a42c2918623fe9a80d7ee398d92d2e73abec86b62d75916",
+      "recipe_checksum_matched": true
+    },
+    {
+      "path": "third-party-source/gl_XML.py.patch",
+      "source_url": "https://raw.githubusercontent.com/devkitPro/pacman-packages/f103fe88e37180ecd0b7a9173b52b7580a54f71a/switch/mesa/gl_XML.py.patch",
+      "sha256": "a9bc326195b3fe29709e079466a8b2162a2ac9409f694eaad5494490155e2dd4",
+      "recipe_checksum_matched": true
+    },
+    {
+      "path": "third-party-source/glX_XML.py.patch",
+      "source_url": "https://raw.githubusercontent.com/devkitPro/pacman-packages/f103fe88e37180ecd0b7a9173b52b7580a54f71a/switch/mesa/glX_XML.py.patch",
+      "sha256": "1475defcdf8600690eaddeee28d8f01310635c1273fb541f668e8789714d36ca",
+      "recipe_checksum_matched": true
+    },
+    {
+      "path": "third-party-source/OpenGLConfig.cmake",
+      "source_url": "https://raw.githubusercontent.com/devkitPro/pacman-packages/f103fe88e37180ecd0b7a9173b52b7580a54f71a/switch/mesa/OpenGLConfig.cmake",
+      "sha256": "016b39536fa560b38cbb456e3e9146439401c0ea29f26400ea065bb9d76f2518",
+      "recipe_checksum_matched": true
+    },
+    {
+      "path": "third-party-source/libnx-4.12.0.tar.gz",
+      "source_url": "https://codeload.github.com/switchbrew/libnx/tar.gz/refs/tags/v4.12.0",
+      "sha256": "1665209994d67b4b236d80fa200499853473a7e2bb502d5045d00fc0170f90ef",
+      "source_tag": "v4.12.0"
+    }
+  ],
+  "mesa_unique_notice_blocks": 1234,
+  "newlib_patch_notice_blocks": 6
+}

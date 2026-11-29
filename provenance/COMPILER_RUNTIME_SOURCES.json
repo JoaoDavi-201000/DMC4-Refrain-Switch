@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "sources": [
+    {
+      "path": "third-party-source/gcc-16.1.0.tar.xz",
+      "source_url": "https://ftp.gnu.org/gnu/gcc/gcc-16.1.0/gcc-16.1.0.tar.xz",
+      "sha256": "50efb4d94c3397aff3b0d61a5abd748b4dd31d9d3f2ab7be05b171d36a510f79",
+      "bytes": 102456900,
+      "version": "16.1.0",
+      "scope": "Full exact upstream GCC source, including libgcc and libstdc++"
+    },
+    {
+      "path": "third-party-source/rust-1.101.0-nightly-d080e7dff-library.tar.gz",
+      "sha256": "fc210554d612a35e2ed57a3b7830694b8d801672ad4ceacb06a69f4656f61826",
+      "bytes": 9105552,
+      "compiler_commit": "d080e7dff",
+      "scope": "Exact owned Rust library source snapshot; only private libc dependency path made relative; supplied std overrides already applied"
+    },
+    {
+      "path": "third-party-source/gcc-16.1.0-1-devkitA64.patch",
+      "sha256": "7b39aeadf373327bf6671e1bc3596c864eeb38a92a0e3dd553ddd7f385869981",
+      "source_url": "https://raw.githubusercontent.com/devkitPro/buildscripts/9b57a022648cbd971c2df3652671cc9deaa2482a/patches/gcc-16.1.0-1.patch",
+      "bytes": 41737,
+      "scope": "Exact devkitA64r30 GCC16.1.0-1 platform patch"
+    },
+    {
+      "path": "third-party-source/devkitA64-r30-buildscripts.tar.gz",
+      "sha256": "6beb67683bfba695bce3674ea440a6b77020fe05f1244d65ec900f03a6607082",
+      "source_url": "https://codeload.github.com/devkitPro/buildscripts/tar.gz/9b57a022648cbd971c2df3652671cc9deaa2482a",
+      "bytes": 237468,
+      "commit": "9b57a022648cbd971c2df3652671cc9deaa2482a",
+      "scope": "Exact devkitA64r30 build scripts and patch sources"
+    },
+    {
+      "path": "third-party-source/boost-1.81.0-exact-headers.tar.gz",
+      "sha256": "dd3d583edd84504d4d643fd0342747ba740ff34f8337c6d7827cb93452f0dc25",
+      "bytes": 15366068,
+      "version": "Boost1.81.0",
+      "license": "BSL-1.0",
+      "scope": "Exact unmodified Boost headers used by Dynarmic; no compiled Boost library linked"
+    }
+  ]
+}

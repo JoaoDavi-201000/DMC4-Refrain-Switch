@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "crates": 131,
+  "all_have_component_notice_files": true,
+  "evidence": [
+    {
+      "crate": "ansi_term",
+      "method": "Verbatim LICENCE in exact checksum-verified crate"
+    },
+    {
+      "crate": "gl_generator",
+      "commit": "ea503e8d5fb6d73c6030e6191ce738cd3bf3433e",
+      "source_url": "https://raw.githubusercontent.com/brendanzab/gl-rs/ea503e8d5fb6d73c6030e6191ce738cd3bf3433e/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "path": "LICENSES/Rust/gl_generator-0.14.0/LICENSE"
+    },
+    {
+      "crate": "khronos_api",
+      "commit": "f150967b1c44ae888e6676f93f639ebc82771bdc",
+      "source_url": "https://raw.githubusercontent.com/brendanzab/gl-rs/f150967b1c44ae888e6676f93f639ebc82771bdc/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "path": "LICENSES/Rust/khronos_api-3.1.0/LICENSE"
+    },
+    {
+      "crate": "mach_object",
+      "commit": "4bf5fb1f2a0ab02dc09e7f51a95a46e780b1354c",
+      "method": "Exact package Apache2.0 declaration plus full license; no separate upstream notice present"
+    },
+    {
+      "crate": "plist",
+      "method": "Verbatim LICENCE in exact checksum-verified crate"
+    },
+    {
+      "crate": "winapi-i686-pc-windows-gnu",
+      "method": "Target support package declared MIT/Apache; locked parent winapi0.3.9 repository notices",
+      "scope": "Build/platform-only Windows archives, not linked in Horizon NRO"
+    },
+    {
+      "crate": "winapi-x86_64-pc-windows-gnu",
+      "method": "Target support package declared MIT/Apache; locked parent winapi0.3.9 repository notices",
+      "scope": "Build/platform-only Windows archives, not linked in Horizon NRO"
+    },
+    {
+      "crate": "rustc-std-workspace-core",
+      "commit": "82c24eccadc216cac4365ce83ac6a36ef72ff1a3",
+      "source_url": "https://raw.githubusercontent.com/rust-lang/rust/82c24eccadc216cac4365ce83ac6a36ef72ff1a3/COPYRIGHT",
+      "sha256": "bd0581fef622b3d8b25836cf70feb7e1a7a6171ea9e440b46dfda74c46a0ed0d",
+      "path": "LICENSES/Rust/rustc-std-workspace-core-1.0.1/COPYRIGHT"
+    },
+    {
+      "crate": "rustc-std-workspace-core",
+      "commit": "82c24eccadc216cac4365ce83ac6a36ef72ff1a3",
+      "source_url": "https://raw.githubusercontent.com/rust-lang/rust/82c24eccadc216cac4365ce83ac6a36ef72ff1a3/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "path": "LICENSES/Rust/rustc-std-workspace-core-1.0.1/LICENSE-APACHE"
+    },
+    {
+      "crate": "rustc-std-workspace-core",
+      "commit": "82c24eccadc216cac4365ce83ac6a36ef72ff1a3",
+      "source_url": "https://raw.githubusercontent.com/rust-lang/rust/82c24eccadc216cac4365ce83ac6a36ef72ff1a3/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "path": "LICENSES/Rust/rustc-std-workspace-core-1.0.1/LICENSE-MIT"
+    }
+  ]
+}

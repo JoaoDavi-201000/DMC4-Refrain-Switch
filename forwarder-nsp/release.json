@@ -1,0 +1,17 @@
+{
+  "title": "Devil May Cry 4 Refrain",
+  "title_id": "0522F0E08930C000",
+  "display_version": "2.0.0",
+  "nro_target": "sdmc:/switch/dmc4-refrain/Devil_May_Cry_4_Refrain.nro",
+  "startup_user_account": 1,
+  "user_account_switch_lock": 0,
+  "user_account_save_data_size": 0,
+  "user_account_save_data_journal_size": 0,
+  "nsp_content_version": 0,
+  "upstream_loader": "NaGaa95/sphaira@72a94b905816de24817594109fb012a8f7107d8c",
+  "loader_license": "ISC",
+  "packer_license": "GPL-3.0-only",
+  "private_keys_in_source": false,
+  "publisher": "LunarX Studios",
+  "visible_version": "2.0.0"
+}

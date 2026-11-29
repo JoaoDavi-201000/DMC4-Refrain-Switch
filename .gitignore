@@ -1,0 +1,59 @@
+# Proprietary game / release data — never commit
+*.ipa
+*.nsp
+*.nro
+*.nca
+*.tik
+*.cert
+
+# Private Switch keys — never commit
+prod.keys
+title.keys
+console.keys
+device.keys
+keys.txt
+*.keys
+
+# Local signing / certificate material
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Extracted proprietary game content
+Payload/
+*.app/
+game-extracted/
+extracted-game/
+private-game-data/
+
+# Saves, logs, crash dumps and user/account data
+saves/
+logs/
+*.dmp
+*.core
+
+# Build output
+.build/
+dist/
+release-bin/
+
+# Local workspace/cache
+.cache/
+.DS_Store
+Thumbs.db
+
+# Additional private forensic/build state
+crash_reports/
+fatal_errors/
+mtp_evidence/
+_state/
+analysis/guest/
+private-decompiler/
+*.ghidra/
+*.gpr
+*.rep/
+target/
+__pycache__/
+*.pyc
+touchHLE_log.txt

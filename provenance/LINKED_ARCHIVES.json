@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "visible_version": "2.0.0",
+  "archives_and_crt_objects": [
+    {
+      "path": "DEVKITPRO/devkitA64/aarch64-none-elf/lib/pic/libc.a",
+      "bytes": 1613080,
+      "sha256": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+      "license_scope": "newlib/libgloss per-file grants",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/devkitA64/aarch64-none-elf/lib/pic/libm.a",
+      "bytes": 931416,
+      "sha256": "e9d2e4ae3376222d8cac21f6f5143481e4ef5b58f51ba48c6d4b24b9e2c7bad7",
+      "license_scope": "newlib/libgloss per-file grants",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/devkitA64/aarch64-none-elf/lib/pic/libstdc++.a",
+      "bytes": 6851880,
+      "sha256": "71db925a1a504e7fc6c9f8b79c0459dc88ff684e6b506c4605c7b005c1894f7b",
+      "license_scope": "GCC runtime GPL-3.0-or-later WITH GCC-exception-3.1",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/devkitA64/aarch64-none-elf/lib/pic/libsysbase.a",
+      "bytes": 161190,
+      "sha256": "6e616a27169f07402bfd1a2df0693778b248c84597d1220a912b3a21f91f8026",
+      "license_scope": "newlib/libgloss per-file grants",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/devkitA64/lib/gcc/aarch64-none-elf/16.1.0/crtbegin.o",
+      "bytes": 3360,
+      "sha256": "4aed4c02e8ba431d09d2a9b97c66e58cc48d676ae9feff6075134c5725e280ff",
+      "license_scope": "GCC runtime GPL-3.0-or-later WITH GCC-exception-3.1",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/devkitA64/lib/gcc/aarch64-none-elf/16.1.0/crtend.o",
+      "bytes": 984,
+      "sha256": "a007a1d49559189237ebe9a173769e742967b3014199d318dace5a7bdab5614a",
+      "license_scope": "GCC runtime GPL-3.0-or-later WITH GCC-exception-3.1",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/devkitA64/lib/gcc/aarch64-none-elf/16.1.0/crti.o",
+      "bytes": 1000,
+      "sha256": "e9d32b155bcf5eaec12ffbe438f473652dc735b59b74253b9b0507f8707d4403",
+      "license_scope": "GCC runtime GPL-3.0-or-later WITH GCC-exception-3.1",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/devkitA64/lib/gcc/aarch64-none-elf/16.1.0/crtn.o",
+      "bytes": 952,
+      "sha256": "7a5bf17e62e16e86b67b465b906ed3ae4b8ef9bcaa89c3d9e53cdc26d32fad07",
+      "license_scope": "GCC runtime GPL-3.0-or-later WITH GCC-exception-3.1",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/devkitA64/lib/gcc/aarch64-none-elf/16.1.0/libgcc.a",
+      "bytes": 8859166,
+      "sha256": "6648de6e9c0dfaf97a95f5a6a47369569e21f8a6470ef97ec50daa81efbbf8c4",
+      "license_scope": "GCC runtime GPL-3.0-or-later WITH GCC-exception-3.1",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/libnx/lib/libnx.a",
+      "bytes": 26759124,
+      "sha256": "12a59cdfdceab83e39ee129b0275dd803e393e83f19de3922a3b6cc95c767edd",
+      "license_scope": "libnx ISC",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/portlibs/switch/lib/libEGL.a",
+      "bytes": 22478644,
+      "sha256": "4222bb9b61791d948864322c1da9f4f21c084a3726a8002b8abcc682b3ecd820",
+      "license_scope": "Mesa per-file grants / drm MIT",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/portlibs/switch/lib/libGLESv1_CM.a",
+      "bytes": 63746,
+      "sha256": "b70be76357a888c06c66556825bd760c54e6a27c9e6e71e3533bde27d6686734",
+      "license_scope": "Mesa per-file grants / drm MIT",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/portlibs/switch/lib/libdrm_nouveau.a",
+      "bytes": 167428,
+      "sha256": "2ee6a72d62c9ef28510572c897afd55f71f505309b58adeb2a94fd67176195e6",
+      "license_scope": "Mesa per-file grants / drm MIT",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "DEVKITPRO/portlibs/switch/lib/libglapi.a",
+      "bytes": 987222,
+      "sha256": "b353b7ed59f4097ee23e3d18a7fd92b073fa3620719be6899400bc48c0d84777",
+      "license_scope": "Mesa per-file grants / drm MIT",
+      "selection": "Exact final linker LOAD map"
+    },
+    {
+      "path": "SWITCH_PORTLIBS/lib/libSDL2.a",
+      "bytes": 10352548,
+      "sha256": "658547f632178f55a587636891f0da9c944a2f4163d16f003e902f6d1b6c19ac",
+      "license_scope": "SDL Zlib and nested file notices",
+      "selection": "All original archive member hashes occur in exact final sdl2_sys LOAD rlib",
+      "native_members": 144
+    },
+    {
+      "path": "SWITCH_PORTLIBS/lib/libSDL2main.a",
+      "bytes": 4324,
+      "sha256": "2e8ee63aa21db04e2bb94436dfd3262eede4b0f5985fb9ef410f87aa5c918d3b",
+      "license_scope": "SDL Zlib and nested file notices",
+      "selection": "All original archive member hashes occur in exact final sdl2_sys LOAD rlib",
+      "native_members": 1
+    },
+    {
+      "path": "SWITCH_PORTLIBS/lib/libopenal.a",
+      "bytes": 42319378,
+      "sha256": "bbcc0f7b59600b90a607b513a55dc6c26a00a253698c961d572ac5a777d98751",
+      "license_scope": "OpenAL LGPL-2.0-or-later; full patched sources supplied",
+      "selection": "Exact final linker LOAD map",
+      "native_members": 65
+    },
+    {
+      "path": "DYNARMIC_PREBUILT/lib/libdynarmic.a",
+      "sha256": "8d30b6f0931dcef6bcad186a4e7438ba75d60a10b3cace07b94b5591bf08c63e",
+      "bytes": 156844430,
+      "license_scope": "Dynarmic0BSD; bundled externals per-file grants",
+      "selection": "Verified exact preserved optimized core, project native provenance; wrapper rebuild links this prebuilt core"
+    }
+  ],
+  "static_library_notice_complete_for_identified_native_archives": true,
+  "Rust_scope": "All locked registry/fork source grants and stdlib source/notices retained separately",
+  "private_paths_sanitized": true,
+  "notes": [
+    "Link-map search includes exact loaded SDK archives/crt objects, not a guessed list",
+    "SDL2/SDL2main objects are bundled inside sdl2_sys rlib and were compared by member SHA256",
+    "GCC runtime exception scope is component-specific; eligibility depends on its terms",
+    "No artwork clearance inferred"
+  ]
+}

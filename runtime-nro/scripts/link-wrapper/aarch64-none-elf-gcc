@@ -1,0 +1,27 @@
+#!/usr/bin/python3
+import sys,subprocess,tempfile,pathlib,shutil,hashlib,json,time,os
+real=os.environ.get('DEVKITPRO','/opt/devkitpro')+'/devkitA64/bin/aarch64-none-elf-gcc'
+args=sys.argv[1:]
+if any(x in args for x in ['-c','-E','-S']) or '-o' not in args:
+ raise SystemExit(subprocess.call([real]+args))
+i=args.index('-o')+1
+dest=pathlib.Path(args[i]).absolute()
+root=pathlib.Path(os.environ['DMC4_LINK_TMPDIR']);root.mkdir(parents=True,exist_ok=True)
+work=pathlib.Path(tempfile.mkdtemp(prefix='final-output-',dir=root))
+out=work/dest.name;args[i]=str(out)
+# Local BFD bookkeeping only. The WSL VM is much smaller than host Windows
+# physical memory; preserve all objects, debug info, code and optimization.
+memory_options=['-Wl,--reduce-memory-overheads']
+args.extend(memory_options)
+result=subprocess.call([real]+args)
+record=dict(time=time.time(),output_requested=str(dest),transient_output=str(out),exit_code=result,only_output_path_changed=False,only_output_path_and_linker_memory_options_changed=True,added_linker_memory_options=memory_options,arguments=args)
+if result==0:
+ def sha(p):
+  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+ record['sha256']=sha(out);record['bytes']=out.stat().st_size
+ shutil.copyfile(out,dest)
+ assert sha(dest)==record['sha256'] and dest.stat().st_size==record['bytes']
+ record['copy_readback_verified']=True
+ out.unlink();work.rmdir()
+with (root/'link-output-wrapper.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
+raise SystemExit(result)

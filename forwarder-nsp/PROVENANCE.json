@@ -1,0 +1,16 @@
+{
+  "loader_project": "Sphaira hbl",
+  "loader_commit": "72a94b905816de24817594109fb012a8f7107d8c",
+  "loader_license": "ISC",
+  "packer_derived_format_source": "Sphaira sphaira/source/owo.cpp",
+  "packer_license": "GPL-3.0-only",
+  "local_modifications": [
+    "notice DMC4R-SW-2.0.0",
+    "exact Title ID and installed npdmtool field compatibility",
+    "root-only deterministic packer and independent verifier",
+    "canonical same-directory NRO target"
+  ],
+  "physical_test": "NOT_RUN",
+  "publisher": "LunarX Studios",
+  "visible_version": "2.0.0"
+}

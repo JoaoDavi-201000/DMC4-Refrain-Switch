@@ -1,0 +1,39 @@
+%NAME%
+devkita64-binutils
+
+%VERSION%
+2.46.0-1
+
+%BASE%
+devkita64-binutils
+
+%DESC%
+binutils for devkitA64
+
+%URL%
+https://www.gnu.org/software/binutils/binutils.html
+
+%ARCH%
+x86_64
+
+%BUILDDATE%
+1780916968
+
+%INSTALLDATE%
+1788739369
+
+%PACKAGER%
+Dave Murphy <davem@devkitpro.org>
+
+%SIZE%
+42444873
+
+%GROUPS%
+switch-dev
+
+%LICENSE%
+spdx:GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-3.0-or-later AND LGPL-2.0-or-later
+
+%VALIDATION%
+pgp
+

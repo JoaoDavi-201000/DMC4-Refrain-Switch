@@ -1,0 +1,183 @@
+diff --git a/externals/oaknut/include/oaknut/code_block.hpp b/externals/oaknut/include/oaknut/code_block.hpp
+index bfa87d96..b9241358 100644
+--- a/externals/oaknut/include/oaknut/code_block.hpp
++++ b/externals/oaknut/include/oaknut/code_block.hpp
+@@ -8,7 +8,10 @@
+ #include <cstdint>
+ #include <new>
+ 
+-#if defined(_WIN32)
++#if defined(__SWITCH__)
++#    include <cstdio>
++#    include <switch.h>
++#elif defined(_WIN32)
+ #    define NOMINMAX
+ #    include <windows.h>
+ #elif defined(__APPLE__)
+@@ -28,7 +31,19 @@ public:
+     explicit CodeBlock(std::size_t size)
+         : m_size(size)
+     {
+-#if defined(_WIN32)
++#if defined(__SWITCH__)
++        const Result rc = jitCreate(&m_jit, size);
++        if (R_FAILED(rc)) {
++            std::fprintf(stderr, "Dynarmic jitCreate(%zu) failed: 0x%x\n", size, rc);
++            throw std::bad_alloc{};
++        }
++        m_memory = static_cast<std::uint32_t*>(jitGetRwAddr(&m_jit));
++        m_executable_memory = static_cast<std::uint32_t*>(jitGetRxAddr(&m_jit));
++        if (m_memory == nullptr || m_executable_memory == nullptr) {
++            jitClose(&m_jit);
++            throw std::bad_alloc{};
++        }
++#elif defined(_WIN32)
+         m_memory = (std::uint32_t*)VirtualAlloc(nullptr, size, MEM_COMMIT, PAGE_EXECUTE_READWRITE);
+ #elif defined(__APPLE__)
+ #    if TARGET_OS_IPHONE
+@@ -53,7 +68,9 @@ public:
+         if (m_memory == nullptr)
+             return;
+ 
+-#if defined(_WIN32)
++#if defined(__SWITCH__)
++        jitClose(&m_jit);
++#elif defined(_WIN32)
+         VirtualFree((void*)m_memory, 0, MEM_RELEASE);
+ #else
+         munmap(m_memory, m_size);
+@@ -70,9 +87,24 @@ public:
+         return m_memory;
+     }
+ 
++    std::uint32_t* xptr() const
++    {
++#if defined(__SWITCH__)
++        return m_executable_memory;
++#else
++        return m_memory;
++#endif
++    }
++
+     void protect()
+     {
+-#if defined(__APPLE__) && !TARGET_OS_IPHONE
++#if defined(__SWITCH__)
++        const Result rc = jitTransitionToExecutable(&m_jit);
++        if (R_FAILED(rc)) {
++            std::fprintf(stderr, "Dynarmic jitTransitionToExecutable failed: 0x%x\n", rc);
++            throw std::bad_alloc{};
++        }
++#elif defined(__APPLE__) && !TARGET_OS_IPHONE
+         pthread_jit_write_protect_np(1);
+ #elif defined(__APPLE__) || defined(__NetBSD__) || defined(__OpenBSD__)
+         mprotect(m_memory, m_size, PROT_READ | PROT_EXEC);
+@@ -81,7 +113,13 @@ public:
+ 
+     void unprotect()
+     {
+-#if defined(__APPLE__) && !TARGET_OS_IPHONE
++#if defined(__SWITCH__)
++        const Result rc = jitTransitionToWritable(&m_jit);
++        if (R_FAILED(rc)) {
++            std::fprintf(stderr, "Dynarmic jitTransitionToWritable failed: 0x%x\n", rc);
++            throw std::bad_alloc{};
++        }
++#elif defined(__APPLE__) && !TARGET_OS_IPHONE
+         pthread_jit_write_protect_np(0);
+ #elif defined(__APPLE__) || defined(__NetBSD__) || defined(__OpenBSD__)
+         mprotect(m_memory, m_size, PROT_READ | PROT_WRITE);
+@@ -90,7 +128,14 @@ public:
+ 
+     void invalidate(std::uint32_t* mem, std::size_t size)
+     {
+-#if defined(__APPLE__)
++#if defined(__SWITCH__)
++        // Dynarmic passes the RX address; the dirty bytes reside at the RW
++        // alias. Keep both cache views coherent before switching to RX.
++        auto* writable = reinterpret_cast<std::uint8_t*>(m_memory) +
++                         (reinterpret_cast<std::uint8_t*>(mem) - reinterpret_cast<std::uint8_t*>(m_executable_memory));
++        armDCacheClean(writable, size);
++        armICacheInvalidate(mem, size);
++#elif defined(__APPLE__)
+         sys_icache_invalidate(mem, size);
+ #elif defined(_WIN32)
+         FlushInstructionCache(GetCurrentProcess(), mem, size);
+@@ -132,12 +177,16 @@ public:
+ 
+     void invalidate_all()
+     {
+-        invalidate(m_memory, m_size);
++        invalidate(xptr(), m_size);
+     }
+ 
+ protected:
+     std::uint32_t* m_memory;
+     std::size_t m_size = 0;
++#if defined(__SWITCH__)
++    Jit m_jit{};
++    std::uint32_t* m_executable_memory = nullptr;
++#endif
+ };
+ 
+ }  // namespace oaknut
+diff --git a/src/dynarmic/backend/arm64/address_space.cpp b/src/dynarmic/backend/arm64/address_space.cpp
+index 2c7ae777..ef2a2235 100644
+--- a/src/dynarmic/backend/arm64/address_space.cpp
++++ b/src/dynarmic/backend/arm64/address_space.cpp
+@@ -23,7 +23,7 @@ namespace Dynarmic::Backend::Arm64 {
+ AddressSpace::AddressSpace(size_t code_cache_size)
+         : code_cache_size(code_cache_size)
+         , mem(code_cache_size)
+-        , code(mem.ptr(), mem.ptr())
++        , code(mem.ptr(), mem.xptr())
+         , fastmem_manager(exception_handler) {
+     ASSERT_MSG(code_cache_size <= 128 * 1024 * 1024, "code_cache_size > 128 MiB not currently supported");
+ 
+@@ -98,7 +98,7 @@ void AddressSpace::ClearCache() {
+ }
+ 
+ void AddressSpace::DumpDisassembly() const {
+-    for (u32* ptr = mem.ptr(); ptr < code.xptr<u32*>(); ptr++) {
++    for (u32* ptr = mem.ptr(); ptr < code.wptr<u32*>(); ptr++) {
+         std::printf("%s", Common::DisassembleAArch64(*ptr, mcl::bit_cast<u64>(ptr)).c_str());
+     }
+ }
+@@ -136,7 +136,7 @@ void AddressSpace::Link(EmittedBlockInfo& block_info) {
+     using namespace oaknut::util;
+ 
+     for (auto [ptr_offset, target] : block_info.relocations) {
+-        CodeGenerator c{mem.ptr(), mem.ptr()};
++        CodeGenerator c{mem.ptr(), mem.xptr()};
+         c.set_xptr(reinterpret_cast<u32*>(block_info.entry_point + ptr_offset));
+ 
+         switch (target) {
+@@ -276,7 +276,7 @@ void AddressSpace::LinkBlockLinks(const CodePtr entry_point, const CodePtr targe
+     using namespace oaknut::util;
+ 
+     for (auto [ptr_offset, type] : block_relocations_list) {
+-        CodeGenerator c{mem.ptr(), mem.ptr()};
++        CodeGenerator c{mem.ptr(), mem.xptr()};
+         c.set_xptr(reinterpret_cast<u32*>(entry_point + ptr_offset));
+ 
+         switch (type) {
+diff --git a/src/dynarmic/backend/arm64/address_space.h b/src/dynarmic/backend/arm64/address_space.h
+index 835566bd..644cacbe 100644
+--- a/src/dynarmic/backend/arm64/address_space.h
++++ b/src/dynarmic/backend/arm64/address_space.h
+@@ -50,13 +50,13 @@ protected:
+     virtual void RegisterNewBasicBlock(const IR::Block& block, const EmittedBlockInfo& block_info) = 0;
+ 
+     void ProtectCodeMemory() {
+-#if defined(DYNARMIC_ENABLE_NO_EXECUTE_SUPPORT) || defined(__APPLE__) || defined(__OpenBSD__)
++#if defined(DYNARMIC_ENABLE_NO_EXECUTE_SUPPORT) || defined(__APPLE__) || defined(__OpenBSD__) || defined(__SWITCH__)
+         mem.protect();
+ #endif
+     }
+ 
+     void UnprotectCodeMemory() {
+-#if defined(DYNARMIC_ENABLE_NO_EXECUTE_SUPPORT) || defined(__APPLE__) || defined(__OpenBSD__)
++#if defined(DYNARMIC_ENABLE_NO_EXECUTE_SUPPORT) || defined(__APPLE__) || defined(__OpenBSD__) || defined(__SWITCH__)
+         mem.unprotect();
+ #endif
+     }
