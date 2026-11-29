@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/dmc4-refrain-logo.png" alt="Devil May Cry 4 Refrain - Nintendo Switch Port artwork" width="240" />
+
 # Devil May Cry 4 Refrain
 
 ### NINTENDO SWITCH · UNOFFICIAL PORT
