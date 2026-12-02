@@ -1,4 +1,4 @@
-# Candidate 007 local runtime observability
+# Local runtime observability
 
 The only sink is the existing per-run local logger under the project SD
 directory. No network export, remote alerts, contents of files, screenshots,

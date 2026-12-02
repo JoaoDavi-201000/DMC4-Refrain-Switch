@@ -1,5 +1,5 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL 2.0: https://mozilla.org/MPL/2.0/ */
 //! One UI direction route: move the existing Mapper cursor, then send UIKit
 //! VirtualCursor touches. Native menu models are only semantic B/+ helpers.

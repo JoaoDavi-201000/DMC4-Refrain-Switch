@@ -1,7 +1,7 @@
 # THIRD-PARTY NOTICES
 
 This file maps the principal third-party components found in the supplied
-2.0.0 source tree. Component-specific license texts are preserved under
+1.0.0 source tree. Component-specific license texts are preserved under
 `LICENSES/` and in their original source directories.
 
 ## touchHLE

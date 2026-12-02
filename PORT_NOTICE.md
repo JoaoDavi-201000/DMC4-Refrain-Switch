@@ -8,9 +8,9 @@ run in a Nintendo Switch homebrew environment.
 
 ## Port project credit
 
-**Port project / publisher identity:** LunarX Studios  
+**Port project / publisher identity:** JJ(João)  
 **Lead developer:** João Davi  
-**Version:** 2.0.0
+**Version:** 1.0.0
 
 Nintendo Switch platform integration, controller adaptation, touch/pointer
 mapping, user-save integration, filesystem adaptation, performance work,
@@ -22,10 +22,9 @@ holder of that contribution.
 
 Where João Davi is the actual copyright holder, a legally cautious notice is:
 
-> Copyright © 2026 João Davi. Developed and published under the LunarX Studios project identity.
+> Copyright © 2026 João Davi. Published by JJ(João).
 
-Use `Copyright © 2026 LunarX Studios` only where LunarX Studios is actually
-the legal copyright holder or has received a valid assignment of those rights.
+Use a copyright notice only where the named author is the actual copyright holder.
 
 ## Upstream software
 
@@ -37,7 +36,7 @@ Important examples include touchHLE, Dynarmic, SDL2, OpenAL Soft, libnx,
 Sphaira/nx-hbloader-derived forwarder code, Rust crates, bundled support
 libraries, and fonts.
 
-No LunarX Studios attribution may replace or erase upstream authorship.
+No JJ(João) attribution may replace or erase upstream authorship.
 
 See `LICENSE.md`, `THIRD_PARTY_NOTICES.md`, and `LICENSES/`.
 
@@ -47,7 +46,7 @@ See `LICENSE.md`, `THIRD_PARTY_NOTICES.md`, and `LICENSES/`.
 game code, game assets, trademarks, and related intellectual property are
 owned by CAPCOM CO., LTD. and/or their respective rights holders.
 
-LunarX Studios and the port contributors do **not** claim ownership of the
+JJ(João) and the port contributors do **not** claim ownership of the
 original Devil May Cry game or Capcom intellectual property.
 
 This project is not affiliated with, sponsored by, approved by, or endorsed
@@ -78,13 +77,7 @@ Forks are permitted where the applicable component licenses permit them.
 Fork maintainers must comply with all applicable licenses and preserve
 notices required by those licenses. They should clearly identify modified
 builds as forks or modified versions and must not imply that an unofficial
-fork is an official LunarX Studios release or is endorsed by Capcom.
-
-A truthful provenance statement is encouraged, for example:
-
-> Based on the Devil May Cry 4 Refrain Nintendo Switch port project originally
-> developed under the LunarX Studios project identity. This is a modified fork
-> and is not an official LunarX Studios release.
+fork is an official JJ(João) release or is endorsed by Capcom.
 
 This notice is factual provenance documentation; it does not replace or
 override any component license.

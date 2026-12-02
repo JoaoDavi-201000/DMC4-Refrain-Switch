@@ -150,7 +150,7 @@ def verify_program(files):
         assert len(raw) == size
         if flags & (1<<(n+3)): assert digest(raw) == region(nso,0xa0+n*32,32)
         parts.append(raw)
-    assert b'DMC4R-SW-2.0.0' in b''.join(parts)
+    assert b'DMC4R-SW-1.0.0' in b''.join(parts)
     npdm = files['main.npdm']; assert npdm[:4] == b'META'
     aci, acisize, acid, acidsize = struct.unpack_from('<4I',npdm,0x70)
     a = region(npdm,aci,acisize); b = region(npdm,acid,acidsize)
@@ -176,9 +176,9 @@ def verify(path,key,icon):
         title=region(nacp,language*0x300,0x200).split(b'\0')[0]
         assert title in (b'',b'Devil May Cry 4 Refrain')
         publisher=region(nacp,language*0x300+0x200,0x100).split(b'\0')[0]
-        assert publisher == (b'LunarX Studios' if title else b'')
+        assert publisher == ('JJ(João)'.encode('utf-8') if title else b'')
     assert nacp[:0x200].split(b'\0')[0] == b'Devil May Cry 4 Refrain'
-    assert nacp[0x3060:0x3070].split(b'\0')[0] == b'2.0.0'
+    assert nacp[0x3060:0x3070].split(b'\0')[0] == b'1.0.0'
     assert nacp[0x3025]==1 and nacp[0x3026]==0
     for off in (0x3080,0x3088,0x3090,0x3098,0x3148,0x3150,0x3158,0x3160): assert u64(nacp,off)==0
     meta=types[1][0]; assert len(meta)==1
@@ -192,7 +192,7 @@ def verify(path,key,icon):
         kind,size,h=byid[ident]; assert row[:32]==h and int.from_bytes(row[48:54],'little')==size
         assert row[54]=={0:1,2:3}[kind]; seen.add(kind)
     assert seen=={0,2}
-    return dict(passed=True,path=str(path),size=len(data),sha256=digest(data).hex(),title='Devil May Cry 4 Refrain',publisher='LunarX Studios',title_id=f'{TITLE:016X}',version='2.0.0',startup_user_account=1,user_account_switch_lock=0,nro_target=TARGET.decode(),icon_sha256=digest(icon).hex(),program=program,all_nca_section_hashes_verified=True,no_game_content=True,physical_validation='NOT_RUN',unsigned_homebrew=True)
+    return dict(passed=True,path=str(path),size=len(data),sha256=digest(data).hex(),title='Devil May Cry 4 Refrain',publisher='JJ(João)',title_id=f'{TITLE:016X}',version='1.0.0',startup_user_account=1,user_account_switch_lock=0,nro_target=TARGET.decode(),icon_sha256=digest(icon).hex(),program=program,all_nca_section_hashes_verified=True,no_game_content=True,physical_validation='NOT_RUN',unsigned_homebrew=True)
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--nsp',required=True,type=Path); p.add_argument('--keys',required=True,type=Path); p.add_argument('--icon',required=True,type=Path); p.add_argument('--report',required=True,type=Path); a=p.parse_args()

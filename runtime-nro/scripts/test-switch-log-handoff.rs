@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 // MPL-2.0. Compile actual Horizon logger branch against a host exclusive-writer fixture.
 #[path = "../src/log.rs"] mod actual_log;
 #[path = "../src/port_credit100.rs"] mod port_credit100;
@@ -35,6 +35,6 @@ fn main() {
     assert!(actual_log::initialize_switch_log(&directory).is_err());
     let text_again=std::fs::read_to_string(directory.join("latest.log")).unwrap();
     for line in port_credit100::SESSION_HEADER { assert_eq!(text_again.lines().filter(|x|*x==line).count(),1); }
-    for message in ["R00_NATIVE_FIXTURE","R00_START: DMC4R-SW-2.0.0","R01_RUST_FIXTURE","HANG100"]{assert!(text.contains(message),"Missing {message}");}
+    for message in ["R00_NATIVE_FIXTURE","R00_START: DMC4R-SW-1.0.0","R01_RUST_FIXTURE","HANG100"]{assert!(text.contains(message),"Missing {message}");}
     println!("PASS: actual Horizon Rust/native/watchdog handoff retains startup; one writer; no reopen");
 }

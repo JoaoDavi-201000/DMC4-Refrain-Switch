@@ -98,6 +98,7 @@ sdl2-sys = { git = "https://github.com/touchHLE/rust-sdl2", tag = "touchHLE-3", 
 getrandom = { version = "0.2.17", features = ["custom"] }
 
 [build-dependencies]
+rusttype = "=0.9.3"
 cargo-license = "0.5.1"
 cc = { workspace = true }
 cmake = { workspace = true }

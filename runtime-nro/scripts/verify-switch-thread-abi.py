@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+# Nintendo Switch port-specific contributions by JJ(João).
 """Compare built Rust pthread attributes with SDK constants; no Switch execution."""
 from pathlib import Path
 import argparse,subprocess,struct,json,hashlib

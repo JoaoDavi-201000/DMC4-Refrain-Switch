@@ -3,6 +3,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
+#[path = "build-support/cadence-texture.rs"]
+mod cadence_texture;
 use cargo_license::{get_dependencies_from_cargo_lock, GetDependenciesOpt};
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
@@ -48,6 +50,13 @@ pub fn main() {
     let out_dir = PathBuf::from(std::env::var("OUT_DIR").unwrap());
     generate_hotfix_features(&out_dir);
     let package_root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    if std::env::var("CARGO_CFG_TARGET_OS").unwrap() == "horizon" {
+        for path in ["build-support/cadence-texture.rs", "touchHLE_fonts/LiberationSerif-Bold.ttf", "touchHLE_fonts/LiberationSans-Regular.ttf"] {
+            rerun_if_changed(&package_root.join(path));
+        }
+        cadence_texture::generate(package_root,&out_dir);
+    }
+
 
     // Generate a list of dependencies with license and author information.
     // This is used in license.rs

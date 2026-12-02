@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL 2.0: https://mozilla.org/MPL/2.0/ */
 //! Exact DMC4 1.05.01 native waits. Enabled only after executable bridge guards.
 use crate::{Environment,dmc4_input::{Snapshot,A,B,PLUS,Layout}};

@@ -30,7 +30,7 @@ fn main() -> Result<(), String> {
 
 #[cfg(target_os = "horizon")]
 fn main() {
-    touchHLE::log::early_line("R00_NATIVE_START: DMC4R-SW-2.0.0; before Rust directory enumeration");
+    touchHLE::log::early_line("R00_NATIVE_START: DMC4R-SW-1.0.0; before Rust directory enumeration");
     std::panic::set_hook(Box::new(|info| {
         let message = format!("R_FATAL: {info}");
         touchHLE::log::early_line(&message);
@@ -51,7 +51,7 @@ fn main() {
         // Runtime locals have been dropped before this independent error console.
         let console = unsafe { consoleInit(std::ptr::null_mut()) };
         if !console.is_null() {
-            eprintln!("DMC4R-SW-2.0.0\n{message}\nLogs: sdmc:/switch/dmc4-refrain/logs/latest.log");
+            eprintln!("DMC4R-SW-1.0.0\n{message}\nLogs: sdmc:/switch/dmc4-refrain/logs/latest.log");
             for _ in 0..900 { unsafe { consoleUpdate(console); svcSleepThread(16_666_667); } }
             unsafe { consoleExit(console); }
         }
@@ -78,7 +78,7 @@ fn run_switch() -> Result<(), String> {
     touchHLE::log::verify_switch_fs_abi()?;
     let path = touchHLE::log::initialize_switch_log(&root.join("logs"))?;
     touchHLE::log::early_line("R01_LOG_READY: Rust run log persisted; filesystem startup completed");
-    touchHLE::log::write_line("R00_START: DMC4R-SW-2.0.0");
+    touchHLE::log::write_line("R00_START: DMC4R-SW-1.0.0");
     touchHLE::log::write_line(&format!("R01_LOG_READY: {}", path.display()));
     touchHLE::log::early_line(touchHLE::hotfix008r1::FEATURE_LINE);
     touchHLE::log::write_line(touchHLE::hotfix008r1::FEATURE_LINE);

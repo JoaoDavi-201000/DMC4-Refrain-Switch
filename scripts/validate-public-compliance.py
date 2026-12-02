@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+# Nintendo Switch port-specific contributions by JJ(João).
 """Bounded public-tree/ZIP validator. Reads files only; never accesses a console.
 
 The retained icon is a declared rights warning, not a software-license failure.
@@ -68,7 +68,19 @@ def validate(root, website=None, source_zip=None):
         assert digest(files[record['path']].read_bytes())==record['sha256'],record['path']
         if files[record['path']].suffix in {'.gz','.xz','.tar'}:inspect_archive(files[record['path']])
     inventory=json.loads(files['provenance/UPSTREAM_NOTICE_PRESERVATION.json'].read_text())
-    for name,expected in inventory['unchanged_notices'].items():assert digest(files[name].read_bytes())==expected,('Upstream notice changed',name)
+    packed=json.loads(files['runtime-nro/build-support/packed-native-sources.json'].read_text())
+    packed_hashes={}
+    for component,record in packed.items():
+        archive=files['third-party-source/'+record['archive']]
+        assert digest(archive.read_bytes())==record['sha256'],component
+        with tarfile.open(archive) as t:
+            got={m.name.split('/',1)[1]:digest(t.extractfile(m).read()) for m in t.getmembers() if m.isfile()}
+        assert got==record['files'],component
+        for name,value in got.items():
+            packed_hashes['runtime-nro/build-support/native-sources/'+component+'/'+name]=value
+    for name,expected in inventory['unchanged_notices'].items():
+        actual=digest(files[name].read_bytes()) if name in files else packed_hashes.get(name)
+        assert actual==expected,('Upstream notice changed',name)
     if website:assert Path(website).read_bytes()==files['LICENSE.md'].read_bytes(),'Website LICENSE differs'
     if source_zip:
         with zipfile.ZipFile(source_zip)as archive:
@@ -77,7 +89,12 @@ def validate(root, website=None, source_zip=None):
             assert all(not forbidden_path(n)for n in names)
             assert set(names)==set(files),'ZIP tree differs from validated source'
             for name,path in files.items():assert digest(archive.read(name))==digest(path.read_bytes()),name
-    return dict(passed=True,files=len(files),upstream_notice_files=len(inventory['unchanged_notices']),rust_registry_sources=131,license_files=sum(n.startswith('LICENSES/')for n in files),website_license_identical=bool(website),source_zip_verified=bool(source_zip),warnings=['WARN_ICON_RIGHTS_UNRESOLVED'],icon_rights_status='UNRESOLVED / USER_ACCEPTED_RISK',physical_validation='NOT_PHYSICALLY_RETESTED')
+    release=json.loads(files['RELEASE_BUILD.json'].read_text(encoding='utf-8'))
+    hardware=release.get('hardware_validation',{})
+    assert release['visible_version']=='1.0.0' and hardware.get('status')=='VALIDATED_BY_DEVELOPER'
+    assert hardware.get('nro_sha256')==release['nro']['sha256'] and hardware.get('nsp_sha256')==release['nsp']['sha256']
+    assert release['nsp_status']=='INCLUDED_OWNER_VALIDATED'
+    return dict(passed=True,files=len(files),upstream_notice_files=len(inventory['unchanged_notices']),rust_registry_sources=131,license_files=sum(n.startswith('LICENSES/')for n in files),website_license_identical=bool(website),source_zip_verified=bool(source_zip),warnings=['WARN_ICON_RIGHTS_UNRESOLVED'],icon_rights_status='UNRESOLVED / USER_ACCEPTED_RISK',physical_validation=hardware['status'],owner_hardware_operation_reported=True)
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parent.parent);parser.add_argument('--website-license',type=Path);parser.add_argument('--source-zip',type=Path);parser.add_argument('--report',type=Path);args=parser.parse_args()
     result=validate(args.root,args.website_license,args.source_zip)

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL 2.0: https://mozilla.org/MPL/2.0/ */
 //! Commands established from the exact 1.05.01 ARMv7 loops. No synthetic touch.
 use crate::{Environment,dmc4_input::{Layout,A,B,PLUS,X}};

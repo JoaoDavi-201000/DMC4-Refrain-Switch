@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL-2.0: https://mozilla.org/MPL/2.0/ */
 //! Selected-user backing directories. No Horizon save container or guest path change.
 use std::{fs::{self,OpenOptions},io::{self,Read,Write},path::{Path,PathBuf},sync::OnceLock};

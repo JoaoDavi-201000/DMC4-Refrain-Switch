@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
-# Rebuild the Horizon binary from the source tree shipped for DMC4 Refrain 2.0.0.
+# Nintendo Switch port-specific contributions by JJ(João).
+# Rebuild the Horizon binary from the source tree shipped for DMC4 Refrain 1.0.0.
 set -euo pipefail
 
 source_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -86,7 +86,7 @@ printf '\n# DMC4 Refrain 1.05.01: IPA-verified landscape orientation; Switch inp
 printf 'jp.co.capcom.devil4us: --landscape-left --fullscreen --disable-analog-stick-tilt-controls\n' >> "$romfs_dir/touchHLE_default_options.txt"
 nacp="$CARGO_TARGET_DIR/aarch64-nintendo-switch-dmc4/release/dmc4-refrain.nacp"
 nro="$CARGO_TARGET_DIR/aarch64-nintendo-switch-dmc4/release/dmc4-refrain.nro"
-nacptool --create "Devil May Cry 4 Refrain" "LunarX Studios / touchHLE contributors" "2.0.0" "$nacp"
+nacptool --create "Devil May Cry 4 Refrain" "JJ(João) / touchHLE contributors" "1.0.0" "$nacp"
 elf2nro "$elf" "$nro" --icon="$source_dir/switch/assets/icon.jpg" --nacp="$nacp" --romfsdir="$romfs_dir"
 printf 'NRO: %s\n' "$nro"
 sha256sum "$nro"

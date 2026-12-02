@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+# Nintendo Switch port-specific contributions by JJ(João).
 set -euo pipefail
 ulimit -c 0
 source "$(dirname "${BASH_SOURCE[0]}")/enter-switch-env-wsl.sh"

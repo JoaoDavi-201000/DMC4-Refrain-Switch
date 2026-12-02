@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+# Nintendo Switch port-specific contributions by JJ(João).
 """Copy an installed rust-src compiler into an owned sysroot. No shared edits.
 Use the exact compiler revision in SOURCE_REVISION.json. Destination must be new.
 """

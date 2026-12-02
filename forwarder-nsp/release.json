@@ -1,7 +1,7 @@
 {
   "title": "Devil May Cry 4 Refrain",
   "title_id": "0522F0E08930C000",
-  "display_version": "2.0.0",
+  "display_version": "1.0.0",
   "nro_target": "sdmc:/switch/dmc4-refrain/Devil_May_Cry_4_Refrain.nro",
   "startup_user_account": 1,
   "user_account_switch_lock": 0,
@@ -12,6 +12,33 @@
   "loader_license": "ISC",
   "packer_license": "GPL-3.0-only",
   "private_keys_in_source": false,
-  "publisher": "LunarX Studios",
-  "visible_version": "2.0.0"
+  "publisher": "JJ(João)",
+  "visible_version": "1.0.0",
+  "physical_validation": "VALIDATED_BY_DEVELOPER",
+  "distributed_nsp": {
+    "filename": "Devil May Cry 4 Refrain [0522F0E08930C000][v0][Base].nsp",
+    "bytes": 297176,
+    "sha256": "d6d9310805ccab8aa919a13492ea73a6b5e1053fcd02c20c2160362a3de3eab7",
+    "distribution": "Installation ZIP only",
+    "origin": "Developer-supplied tested forwarder",
+    "pfs0_and_nca_content_hashes_verified": true,
+    "encrypted_metadata_independently_verified": false,
+    "contents": [
+      {
+        "name": "06d169c8fc9abc540d41a36b7c1b98a2.cnmt.nca",
+        "bytes": 4096,
+        "sha256": "06d169c8fc9abc540d41a36b7c1b98a25bb6b749aefe9cbb176c5be6ca261a1e"
+      },
+      {
+        "name": "3623cf5080e804748e37b7281771f1c3.nca",
+        "bytes": 125440,
+        "sha256": "3623cf5080e804748e37b7281771f1c3d85796eb392babd158ac861a9d74374b"
+      },
+      {
+        "name": "6970825700452a0485c0c45acc94c4c4.nca",
+        "bytes": 167424,
+        "sha256": "6970825700452a0485c0c45acc94c4c4008bdfeb9e568a7cd3f582f47a0c428a"
+      }
+    ]
+  }
 }

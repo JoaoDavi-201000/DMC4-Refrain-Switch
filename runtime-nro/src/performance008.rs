@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL 2.0: https://mozilla.org/MPL/2.0/ */
 //! Bounded telemetry. Clock rate is NOT measured simulation or pixel identity.
 use std::cell::RefCell;

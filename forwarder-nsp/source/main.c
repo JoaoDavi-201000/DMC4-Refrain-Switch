@@ -12,7 +12,7 @@ static char g_nextNroPath[FS_MAX_PATH] = {0};
 static char g_defaultArgv[2048] = {0};
 static char g_defaultNroPath[FS_MAX_PATH] = {0};
 
-static const char g_noticeText[] = { "DMC4R-SW-2.0.0" };
+static const char g_noticeText[] = { "DMC4R-SW-1.0.0" };
 
 static u64 g_nroSize = 0;
 static NroHeader g_nroHeader = {0};

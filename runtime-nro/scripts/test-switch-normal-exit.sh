@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+# Nintendo Switch port-specific contributions by JJ(João).
 set -euo pipefail
 src="$(cd "$(dirname "$0")/.." && pwd)"
 work="${DMC4_EXIT_TEST_WORK:?Set project-local exit fixture work path}"

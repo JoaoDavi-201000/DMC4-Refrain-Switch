@@ -6,4 +6,4 @@
 - Immutable original sources and entire unchanged Dynarmic/support/decoder payload comparison;12external native archive hashes and host Dynarmic provenance.
 - ZIP CRC/per-file payload digests, source revision and delivered binary checksum correlation.
 
-Exact final executed counts and hashes are stored in SOURCE_REVISION.json and the Phase5 technical report. This document is a test contract, not a claim that a pending build or hardware gate passed. Hardware003 remains pending even after host/build completion.
+These are regression test categories, not an assertion that every historical fixture was rerun. The current 1.0.0 NRO was built and checked offline; the developer confirmed the game and NSP function on real Switch hardware. See ../RELEASE_BUILD.json for artifact hashes and validation provenance.

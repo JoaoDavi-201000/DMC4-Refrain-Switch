@@ -1357,10 +1357,11 @@ impl Window {
     pub(crate) fn choose_cadence200(&mut self,options:&Options)->Result<crate::cadence200::GameplayCadence,String>{
         use crate::cadence200::{self,Selector};
         use crate::gles::gles11_raw as gl;
-        let image=cadence200::image();let mut texture=0;
+        let image=cadence200::image();let (texture_width,texture_height)=image.dimensions();let mut texture=0;
         unsafe{let mut g=self.make_internal_gl_ctx_current();g.GenTextures(1,&mut texture);g.BindTexture(gl::TEXTURE_2D,texture);
-            g.TexImage2D(gl::TEXTURE_2D,0,gl::RGBA as _,480,320,0,gl::RGBA,gl::UNSIGNED_BYTE,image.pixels().as_ptr().cast());
+            g.TexImage2D(gl::TEXTURE_2D,0,gl::RGBA as _,texture_width as _,texture_height as _,0,gl::RGBA,gl::UNSIGNED_BYTE,image.pixels().as_ptr().cast());
             g.TexParameteri(gl::TEXTURE_2D,gl::TEXTURE_MIN_FILTER,gl::LINEAR as _);g.TexParameteri(gl::TEXTURE_2D,gl::TEXTURE_MAG_FILTER,gl::LINEAR as _);}
+        drop(image); // GL upload owns its copy; release CPU pixels before polling.
         let mut selector=Selector::default();let mut last=Instant::now();let mut fingers=std::collections::HashSet::new();
         crate::log::write_line("DMC4R_SELECTOR_200: begin default=13hz session_only=true");
         let result=loop{

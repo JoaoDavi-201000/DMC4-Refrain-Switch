@@ -8,21 +8,22 @@
 
 [![Animated project introduction](https://readme-typing-svg.demolab.com/?font=Cinzel&weight=700&size=25&duration=3200&pause=1000&color=D64A55&center=true&vCenter=true&width=700&height=65&lines=From+iOS+to+Nintendo+Switch%3BA+dedicated+touchHLE+runtime%3BBuilt+for+the+homebrew+community)](https://github.com/DenverCoder1/readme-typing-svg)
 
-**Developed by 𝕵𝕵(𝕵𝖔𝖆̃𝖔)**
+**Developed by JJ(João)**
 
 [![Download release](https://img.shields.io/badge/DOWNLOAD-RELEASES-B91C2D?style=for-the-badge&logo=github&logoColor=white)](../../releases)
 [![Installation](https://img.shields.io/badge/INSTALLATION-GUIDE-343A46?style=for-the-badge)](#installation)
 [![Build guide](https://img.shields.io/badge/BUILD-FROM_SOURCE-343A46?style=for-the-badge)](#building-from-source)
 
-![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-B91C2D?style=flat-square)
+![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-B91C2D?style=flat-square)
 ![Platform Nintendo Switch](https://img.shields.io/badge/platform-Nintendo_Switch-E60012?style=flat-square)
 ![Runtime touchHLE](https://img.shields.io/badge/runtime-touchHLE-4C566A?style=flat-square)
 ![Rust](https://img.shields.io/badge/language-Rust-B7410E?style=flat-square&logo=rust&logoColor=white)
+![Hardware validation](https://img.shields.io/badge/hardware-developer_validated-238636?style=flat-square)
 ![Game not included](https://img.shields.io/badge/game_data-not_included-4C566A?style=flat-square)
 
 *An iOS-to-Horizon compatibility port built around the original mobile game, adapted for console controls.*
 
-[Overview](#about) · [Features](#features) · [What's new](#whats-new-in-200) · [Installation](#installation) · [Controls](#controls) · [Architecture](#architecture) · [Credits](#credits-and-licensing)
+[Overview](#about) · [Features](#features) · [Gameplay modes](#gameplay-modes) · [Installation](#installation) · [Controls](#controls) · [Architecture](#architecture) · [Credits](#credits-and-licensing)
 
 </div>
 
@@ -49,11 +50,11 @@ This is not a native recompilation of Capcom's game source, a port of the PC/con
 - Per-user save handling and selected-user support through the forwarder.
 - Launch-local gameplay speed selection and persistent diagnostic log output.
 
-## What's new in 2.0.0
+## Gameplay modes
 
-| Change | Behavior |
+| Feature | Behavior |
 | --- | --- |
-| Gameplay speed selector | Choose **13 Hz — Original / Recommended** or **26 Hz — Fast** at every launch. The default is 13 Hz; the choice is not saved. |
+| Gameplay speed selector | Choose **13 Hz — Original** or **26 Hz — Fast** at every launch. The default is 13 Hz; the choice is not saved. |
 | Title menu protection | B is consumed only at the root title menu, without removing Back/Cancel from submenus. |
 | Initial autosave dialogue | A clicks the current cursor position; B follows the original No/Back action. Input is guarded during transitions. |
 | Input handoff | Guest execution starts after controls return to neutral, reducing unintended input across screens. |
@@ -85,14 +86,14 @@ The runtime and forwarder may be inside a release ZIP. Extract the ZIP before co
 ### 1. Requirements
 
 - A Nintendo Switch with an existing homebrew-capable environment and application-mode access.
-- An SD card and the port runtime from the project's Releases, once published.
+- An SD card and the port runtime package from the project's Releases.
 - Your own lawfully acquired, runtime-compatible copy of *Devil May Cry 4 Refrain* for iOS, version **1.05.01**. Other versions are not supported by the game-specific compatibility checks.
 
 ### 2. Prepare the SD card
 
 1. Back up your saves and any previous installation.
 2. Open [Releases](../../releases), select the intended port version and download the runtime package from its Assets section.
-3. Extract the package on your computer. If it includes an `SD Card` directory, copy its **contents** to the root of your Switch SD card, not the enclosing directory.
+3. Extract the package on your computer. Copy the **contents** of the `SD Card` directory to the root of your Switch SD card, not the enclosing directory. The optional NSP is at the root of the ZIP.
 4. Ensure that `Devil_May_Cry_4_Refrain.nro` is located in `/switch/dmc4-refrain/`.
 5. Place your own lawfully acquired, compatible iOS copy (version **1.05.01**) in the same directory with the exact filename `game.ipa`.
 
@@ -123,7 +124,7 @@ In an existing compatible homebrew environment, install the port's supplied NSP 
 <summary><strong>Forwarder technical information</strong></summary>
 
 - Title ID: `0522F0E08930C000`
-- Display version: `2.0.0`
+- Display version: `1.0.0`
 - Content version: `0` (the `[v0][Base]` filename is intentional)
 - Target: `sdmc:/switch/dmc4-refrain/Devil_May_Cry_4_Refrain.nro`
 
@@ -131,7 +132,7 @@ In an existing compatible homebrew environment, install the port's supplied NSP 
 
 ### 4. Select gameplay speed
 
-At each launch, choose **13 Hz — Original / Recommended** or **26 Hz — Fast**. Move the cursor with the D-pad or left stick, press A on the desired option, then release the controls and return the sticks to neutral. The choice is not saved between launches. These values are gameplay update rates, not a rendering FPS guarantee.
+At each launch, choose **13 Hz — Original** or **26 Hz — Fast**. Move the cursor with the D-pad or left stick, press A on the desired option, then release the controls and return the sticks to neutral. The choice is not saved between launches. These values are gameplay update rates, not a rendering FPS guarantee.
 
 ### 5. Updating an existing installation
 
@@ -147,7 +148,7 @@ Back up the current installation and per-user saves, then replace the port runti
 | Game-specific controls do not activate | Check the diagnostic log for `INPUT_BRIDGE_REJECTED`; the game-specific bridge requires the supported executable identity. |
 | Other launch or gameplay problems | Inspect `sdmc:/switch/dmc4-refrain/logs/latest.log` and report a sanitized excerpt with reproduction steps. |
 
-See the [Brazilian Portuguese installation and validation guide](README_INSTALL_2.0.0_PT-BR.md) for the full physical test checklist.
+See the [Brazilian Portuguese installation and validation guide](README_INSTALL_PT-BR.md) for the full physical test checklist.
 
 ---
 
@@ -195,21 +196,22 @@ scripts/             Release and compliance utilities
 
 See [BUILD_README.md](BUILD_README.md) for the detailed build procedure, environment variables, patched native libraries and isolated toolchain setup.
 
-The recorded 2.0.0 build environment uses Linux/WSL, Rust 1.101.0-nightly (`d080e7dff`, 2026-09-27), devkitA64 r30 / GCC 16.1.0, libnx 4.12.0 and switch-tools 1.13.1. The Switch native libraries use the pinned SDL2 2.28.5 and OpenAL Soft 1.21.1 sources; the separately retained SDL2 vendor baseline is not the compiled Switch SDL source.
+The pinned build environment uses Linux/WSL, Rust 1.101.0-nightly (`d080e7dff`, 2026-09-27), devkitA64 r30 / GCC 16.1.0, libnx 4.12.0 and switch-tools 1.13.1. The Switch native libraries use the pinned SDL2 2.28.5 and OpenAL Soft 1.21.1 sources; the separately retained SDL2 vendor baseline is not the compiled Switch SDL source.
 
-Keep exact dependency sources and notices available with binary distributions. Game-specific host tests require a privately supplied compatible IPA; never commit that input. A complete clean rebuild and physical validation are separate verification steps, not implied by the presence of the source tree.
+Keep exact dependency sources and notices available with binary distributions. Game-specific host tests require a privately supplied compatible IPA; never commit that input. The current NRO was compiled and checked offline; the developer also validated version 1.0.0 and the forwarder on a physical Switch. Rebuild and regression checks apply to future code changes.
 
 ## Release status and known limits
 
 | Item | Status |
 | --- | --- |
-| Port version | 2.0.0 |
+| Port version | 1.0.0 |
 | Target game | iOS 1.05.01 |
-| Previous version 1.5.0 | Physical operation reported by the project owner |
-| Version 2.0.0 | Build artifacts available; fresh physical validation pending in the recorded release documentation |
+| Physical operation of the port | Tested and validated by the developer on real Nintendo Switch hardware (2026-12-02) |
+| Current NRO | Built, offline-verified and validated by the developer |
+| HOME Menu forwarder | Functional according to developer validation; included in the installation ZIP |
 | Other game versions and platforms | Not certified |
 
-No universal compatibility, full-game completion, rendering FPS or performance guarantee is claimed. See [RELEASE_BUILD.json](RELEASE_BUILD.json) and the [installation guide](README_INSTALL_2.0.0_PT-BR.md) for release identity and the physical test checklist.
+The validation of this release is complete according to the developer. No universal compatibility, full-game completion, rendering FPS or performance guarantee is claimed. See [RELEASE_BUILD.json](RELEASE_BUILD.json) and the [installation guide](README_INSTALL_PT-BR.md) for release identity and the physical test checklist.
 
 ### Reporting problems
 
@@ -220,7 +222,8 @@ When opening an issue, include the port version, console model, launch method, s
 | Document | Contents |
 | --- | --- |
 | [BUILD_README.md](BUILD_README.md) | Exact build environment and instructions |
-| [README_INSTALL_2.0.0_PT-BR.md](README_INSTALL_2.0.0_PT-BR.md) | Installation, controls and physical test checklist in Brazilian Portuguese |
+| [MANUAL.md](MANUAL.md) | Architecture and full reconstruction guide (Portuguese) |
+| [README_INSTALL_PT-BR.md](README_INSTALL_PT-BR.md) | Installation, controls and physical test checklist in Brazilian Portuguese |
 | [PATCHES.md](PATCHES.md) | Native patches and source provenance |
 | [RELEASE_BUILD.json](RELEASE_BUILD.json) | Recorded build identity and artifact hashes |
 | [PORT_NOTICE.md](PORT_NOTICE.md) | Attribution and intellectual-property notices |
@@ -231,7 +234,7 @@ When opening an issue, include the port version, console model, launch method, s
 
 ## Credits and licensing
 
-**Port developer:** 𝕵𝕵(𝕵𝖔𝖆̃𝖔)
+**Port developer:** JJ(João)
 
 This project builds on the work of the [touchHLE](https://github.com/touchHLE/touchHLE) contributors, Dynarmic and Oaknut contributors, SDL and OpenAL Soft developers, the devkitPro/libnx community, and Sphaira/nx-hbloader contributors. See the third-party notices for component-specific credits.
 
@@ -239,7 +242,7 @@ This is a **multi-license repository**, not a single-license project. The touchH
 
 Contributions and forks are welcome subject to applicable component licenses. Preserve upstream notices and distinguish modified versions from this project’s official port releases.
 
-The original release documentation identifies the retained game-derived icon as having unresolved redistribution rights. No software license grants permission to redistribute that artwork; public packages should use original or appropriately authorized replacement artwork, and corresponding source/build metadata should be updated accordingly.
+The retained game-derived artwork and icon have unresolved redistribution rights. **WARN_ICON_RIGHTS_UNRESOLVED**. No software license grants permission to redistribute that artwork; public packages should use original or appropriately authorized replacement artwork, and corresponding source/build metadata should be updated accordingly.
 
 *Devil May Cry*, *Devil May Cry 4 Refrain*, the original game, characters, assets and related trademarks belong to CAPCOM CO., LTD. and/or their respective rights holders. Nintendo Switch and related marks belong to their respective owners. This unofficial interoperability project is not affiliated with, sponsored by, approved by or endorsed by Capcom or Nintendo. No rights to the original game or its assets are granted by this repository.
 
@@ -249,7 +252,7 @@ The original release documentation identifies the retained game-derived icon as 
 
 **Devil May Cry 4 Refrain — Nintendo Switch Port**
 
-**𝕵𝕵(𝕵𝖔𝖆̃𝖔)**
+**JJ(João)**
 
 [Download](../../releases) · [Installation](#installation) · [Back to top](#devil-may-cry-4-refrain)
 

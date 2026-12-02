@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 // MPL-2.0. Exercise the exact production shutdown helper with SDK call stubs.
 #[path="../src/switch_exit100.rs"] mod actual_exit;
 #[unsafe(no_mangle)] pub static mut __nx_applet_exit_mode:u32=0;

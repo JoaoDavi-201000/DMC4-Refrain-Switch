@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL-2.0. Early diagnostics deliberately use the installed SDK C ABI. */
 #include <sys/stat.h>
 #include <dirent.h>

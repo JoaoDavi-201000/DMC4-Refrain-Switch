@@ -17,6 +17,7 @@ This aligns with touchHLE's source license and preserves file-level copyleft.
 
 ## Port-specific files absent from pinned touchHLE baseline
 
+- `runtime-nro/build-support/cadence-texture.rs`
 - `runtime-nro/Cargo.switch.toml`
 - `runtime-nro/Cargo.switch.lock`
 - `runtime-nro/SOURCE_REVISION.json`
@@ -73,10 +74,10 @@ This aligns with touchHLE's source license and preserves file-level copyleft.
 
 ## Existing touchHLE files modified by the port
 
-The following files remain touchHLE-derived MPL-2.0 files. LunarX/port
+The following files remain touchHLE-derived MPL-2.0 files. JJ(João)/port
 contributors may add accurate modification notices, but must preserve
 upstream notices and must not present the files as originally authored by
-LunarX Studios:
+JJ(João):
 
 - `runtime-nro/.cargo/config.toml`
 - `runtime-nro/build.rs`
@@ -126,7 +127,7 @@ LunarX Studios:
 
 ## Vendored projects modified for Switch
 
-These are not LunarX-original codebases and keep upstream licenses:
+These are not port-original codebases and keep upstream licenses:
 
 - Dynarmic:
   - `vendor/dynarmic/src/dynarmic/backend/arm64/address_space.cpp` — 0BSD
@@ -158,4 +159,4 @@ These are not LunarX-original codebases and keep upstream licenses:
 "new in the port" does not mean "owned by the port authors." Its provenance
 metadata identifies an external DMC4 cover source, and the image depicts
 recognizable Devil May Cry character artwork. It must not be marked as a
-LunarX-owned original asset without proof of rights.
+port-owned original asset without proof of rights.

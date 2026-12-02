@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL 2.0: https://mozilla.org/MPL/2.0/ */
 //! Non-destructive independent watchdog. Never reads live Environment/guest
 //! memory from another thread. Atomic fields are last safe main-thread samples.
@@ -50,7 +50,7 @@ pub fn start(){
   let mut emitted=false;let mut transitions=0;
   loop{std::thread::sleep(Duration::from_secs(1));let n=now();let d:[u64;16]=std::array::from_fn(|i|DATA[i].load(Ordering::Relaxed));let total=crate::performance::hle_transitions();
    if stalled(n,d[0],d[1],ACTIVE.load(Ordering::Relaxed)&&!PAUSED.load(Ordering::Relaxed),FIRST.load(Ordering::Relaxed)){
-    if !emitted{let class=WAIT.load(Ordering::Relaxed);let classification=if wait_is_live(n,d[2],class,d[13],d[12]){if class==1{"awaiting_dialog_input"}else{"awaiting_menu_input"}}else{"unexplained_stall"};let line=format!("HANG100: build=DMC4R-SW-2.0.0 classification={} threshold_ms=15000 milestone=R{} state={} scene={} pc={:#x} lr={:#x} cpsr={:#x} run_or_step={} selector={} draw_age_ms={} timer_age_ms={} timer_due_age_ms={} event_age_ms={} fs_last_op={} fs_active={} jit_first_compile_active={} controller={} input_mode={} pending_input={} guest_to_host_delta={} samples=last_safe_atomic_main_thread; no_restart_no_skip\n",classification,MILESTONE.load(Ordering::Relaxed),d[7],d[8],d[3],d[4],d[5],d[6],read_text(&SELECTOR),n.saturating_sub(d[0]),n.saturating_sub(d[1]),if d[15]==0{0}else{n.saturating_sub(d[15])},n.saturating_sub(d[2]),read_text(&FS),d[13]!=0,d[12],d[9],d[10],d[11],total.saturating_sub(transitions));crate::log::session_line(line.trim_end(),true);emitted=true;}
+    if !emitted{let class=WAIT.load(Ordering::Relaxed);let classification=if wait_is_live(n,d[2],class,d[13],d[12]){if class==1{"awaiting_dialog_input"}else{"awaiting_menu_input"}}else{"unexplained_stall"};let line=format!("HANG100: build=DMC4R-SW-1.0.0 classification={} threshold_ms=15000 milestone=R{} state={} scene={} pc={:#x} lr={:#x} cpsr={:#x} run_or_step={} selector={} draw_age_ms={} timer_age_ms={} timer_due_age_ms={} event_age_ms={} fs_last_op={} fs_active={} jit_first_compile_active={} controller={} input_mode={} pending_input={} guest_to_host_delta={} samples=last_safe_atomic_main_thread; no_restart_no_skip\n",classification,MILESTONE.load(Ordering::Relaxed),d[7],d[8],d[3],d[4],d[5],d[6],read_text(&SELECTOR),n.saturating_sub(d[0]),n.saturating_sub(d[1]),if d[15]==0{0}else{n.saturating_sub(d[15])},n.saturating_sub(d[2]),read_text(&FS),d[13]!=0,d[12],d[9],d[10],d[11],total.saturating_sub(transitions));crate::log::session_line(line.trim_end(),true);emitted=true;}
    }else{emitted=false;}transitions=total;
   }
  });

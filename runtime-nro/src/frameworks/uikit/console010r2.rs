@@ -1,5 +1,5 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL 2.0: https://mozilla.org/MPL/2.0/ */
 //! Complete draw decisions, shared by hover and click filtering. No alpha
 //! reduction or permanent guest field mutation. Unknown essential art stays.

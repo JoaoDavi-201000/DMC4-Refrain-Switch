@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL 2.0: https://mozilla.org/MPL/2.0/ */
 use crate::dmc4_input::*;
 fn menu()->Layout{Layout{token:1,targets:vec![Target{slot:0,center:(50.0,50.0),radius:20.0},Target{slot:1,center:(200.0,50.0),radius:20.0},Target{slot:2,center:(50.0,150.0),radius:20.0},Target{slot:3,center:(200.0,150.0),radius:20.0},Target{slot:4,center:(240.0,160.0),radius:160.0}]}}

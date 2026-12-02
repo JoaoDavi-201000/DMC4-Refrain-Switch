@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL-2.0. Exercise the exact application-local sysconf implementation. */
 #include <unistd.h>
 #include <errno.h>

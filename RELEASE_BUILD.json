@@ -1,42 +1,63 @@
 {
   "project": "DMC4 Refrain 1.05.01 Nintendo Switch port",
-  "visible_version": "2.0.0",
-  "nro_author": "LunarX Studios / touchHLE contributors",
-  "nsp_publisher": "LunarX Studios",
+  "visible_version": "1.0.0",
+  "nro_author": "JJ(João) / touchHLE contributors",
+  "nsp_publisher": "JJ(João)",
   "nro_target": "sdmc:/switch/dmc4-refrain/Devil_May_Cry_4_Refrain.nro",
   "title_id": "0522F0E08930C000",
   "startup_user_account": 1,
-  "physical_retest": "NOT_PHYSICALLY_RETESTED",
+  "physical_retest": "VALIDATED_BY_DEVELOPER",
   "artifacts": [
     "Devil_May_Cry_4_Refrain.nro",
     "Devil May Cry 4 Refrain [0522F0E08930C000][v0][Base].nsp",
-    "DMC4_Refrain_2.0.0_Source.zip"
+    "DMC4_Refrain_1.0.0_Source.zip",
+    "Devil May Cry 4 Refrain (Switch Port) v1.0.0.zip"
   ],
-  "exact_artifact_hashes": "Internal release manifest outside the public three-artifact Output",
   "icon_rights_status": "UNRESOLVED / USER_ACCEPTED_RISK",
-  "current_source_archive": "DMC4_Refrain_2.0.0_Source.zip",
-  "current_source_archive_hash_location": "Final delivery and internal release manifest; no self-reference inside ZIP",
-  "source_parent_sha256": "705de3ce9ddad284d9993d1ef8ecba53a5f360f12c589efc2e773deb7a0552dd",
-  "requested_changes": [
-    "Launch-local explicit 13/26 Hz selector before guest execution; default13, original bytes for13, existing fast branch for26; neutral input handoff",
-    "Consume B only at guarded root title state7/scene4 through physical release",
-    "Initial autosave state1/scene20 live-binding UI ownership, stable cursor epoch, Yes/Back alias correction, fade and transition guards; A raw cursor click, existing B No route"
-  ],
-  "final_nro": {
-    "path": "Devil_May_Cry_4_Refrain.nro",
-    "bytes": 35905867,
-    "sha256": "f594842b6f9815c2d32d5a83d9d2f74616f5698d54a1b20971a9babd5581c7eb"
+  "current_source_archive": "DMC4_Refrain_1.0.0_Source.zip",
+  "lead_developer": "JJ(João)",
+  "owner_report": "Release 1.0.0 was tested and validated on real Nintendo Switch hardware by the developer, JJ(João), on 2026-12-02. The developer confirmed the game works and the supplied NSP forwarder is functional.",
+  "build_status": "NRO_BUILT_OFFLINE_VERIFIED_AND_OWNER_VALIDATED",
+  "nsp_status": "INCLUDED_OWNER_VALIDATED",
+  "nro": {
+    "bytes": 36036939,
+    "sha256": "b74baf6ad83f73ad092a9eb775e2e1b73785509c1374c6839cdcddce4f3002a9"
   },
-  "final_nsp": {
-    "path": "Devil May Cry 4 Refrain [0522F0E08930C000][v0][Base].nsp",
-    "bytes": 313048,
-    "sha256": "9ec9c61dae0d6e355f92548d521c252bc878eb2078c7b503e8e40d2f083eb3a3"
+  "hardware_validation": {
+    "status": "VALIDATED_BY_DEVELOPER",
+    "date": "2026-12-02",
+    "platform": "Nintendo Switch physical hardware",
+    "reported_by": "JJ(João)",
+    "game_functional": true,
+    "nsp_functional": true,
+    "evidence": "Developer confirmation; not an independently executed console test",
+    "nro_sha256": "b74baf6ad83f73ad092a9eb775e2e1b73785509c1374c6839cdcddce4f3002a9",
+    "nsp_sha256": "d6d9310805ccab8aa919a13492ea73a6b5e1053fcd02c20c2160362a3de3eab7"
   },
-  "final_elf": {
-    "path": "Exact ELF retained outside public source package",
-    "bytes": 137310160,
-    "sha256": "940cdc225f52103f0659f0d5a6e98005288fe1c0710b99107461435c26b1830d"
-  },
-  "nro_module_id": "577fd1705d61a43b86e0eb3319039d1720d931b0000000000000000000000000",
-  "lead_developer": "João Davi"
+  "nsp": {
+    "filename": "Devil May Cry 4 Refrain [0522F0E08930C000][v0][Base].nsp",
+    "bytes": 297176,
+    "sha256": "d6d9310805ccab8aa919a13492ea73a6b5e1053fcd02c20c2160362a3de3eab7",
+    "distribution": "Installation ZIP only",
+    "origin": "Developer-supplied tested forwarder",
+    "pfs0_and_nca_content_hashes_verified": true,
+    "encrypted_metadata_independently_verified": false,
+    "contents": [
+      {
+        "name": "06d169c8fc9abc540d41a36b7c1b98a2.cnmt.nca",
+        "bytes": 4096,
+        "sha256": "06d169c8fc9abc540d41a36b7c1b98a25bb6b749aefe9cbb176c5be6ca261a1e"
+      },
+      {
+        "name": "3623cf5080e804748e37b7281771f1c3.nca",
+        "bytes": 125440,
+        "sha256": "3623cf5080e804748e37b7281771f1c3d85796eb392babd158ac861a9d74374b"
+      },
+      {
+        "name": "6970825700452a0485c0c45acc94c4c4.nca",
+        "bytes": 167424,
+        "sha256": "6970825700452a0485c0c45acc94c4c4008bdfeb9e568a7cd3f582f47a0c428a"
+      }
+    ]
+  }
 }

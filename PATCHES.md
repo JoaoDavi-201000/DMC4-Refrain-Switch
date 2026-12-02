@@ -1,19 +1,6 @@
-# Release 2.0.0 — focused startup/menu polish
-
-Baseline: exact final1.5.0 source archive SHA256
-705de3ce9ddad284d9993d1ef8ecba53a5f360f12c589efc2e773deb7a0552dd.
-Every launch asks13Hz(original76ms mission branch) or26Hz(existing38ms patch).
-No persisted preference, guest clock/audio/menu timer changes. The host-only
-screen uses the existing font, cursor motion and GLES arrow, then drains input
-and waits for neutral controls before guest execution. Root title B is consumed
-only at state7/scene4. Initial autosave state1/scene20 owns a guarded Ui
-pointer; fade/transition disable it, message/draw progress no longer invalidates
-its cursor epoch. A remains raw UIKit cursor click; existing B No route remains.
-See README_INSTALL_2.0.0_PT-BR.md. Physical validation pending.
-
 # Native patches and exact source provenance
 
-Release2.0.0. Existing patch bytes/order are preserved, except the documented session-local13/26 branch choice. Patched source is an altered version of the upstream component. No patch is relabeled as blanket MPL.
+Release1.0.0. Existing patch bytes/order are preserved, except the documented session-local13/26 branch choice. Patched source is an altered version of the upstream component. No patch is relabeled as blanket MPL.
 
 ## dynarmic-switch.patch
 

@@ -3,8 +3,8 @@
 This is a **component-based / multi-license repository**. There is no single
 license that applies to every file.
 
-**Port project/publisher:** LunarX Studios. **Lead developer:** João Davi.
-**Visible version:** 2.0.0.
+**Port project/publisher:** JJ(João). **Lead developer:** João Davi.
+**Visible version:** 1.0.0.
 
 The licenses listed below grant rights only to the code and materials to which
 they legally apply. They do **not** grant rights to Devil May Cry, Devil May
@@ -24,8 +24,8 @@ The recommended license for **new port-specific source files written from
 scratch by the port contributors inside the touchHLE-based runtime** is also
 `MPL-2.0`, unless a file explicitly states another valid license.
 
-Do not apply a new LunarX copyright notice to an upstream file as though
-LunarX Studios were its original author. An accurate modification notice may
+Do not apply a new port copyright notice to an upstream file as though
+JJ(João) were its original author. An accurate modification notice may
 be added while preserving all upstream notices.
 
 ## 2. touchHLE-based NRO executable
@@ -178,7 +178,7 @@ Preserve their bundled README/COPYING/LICENSE files.
 ## 10. Capcom game and intellectual property
 
 This repository does not license the following proprietary material. Except for
-the explicitly retained icon described below, it is excluded from this release:
+the separately disclosed retained artwork described below, it is excluded from this release:
 
 - `game.ipa`;
 - the original game executable or extracted game files;
@@ -198,8 +198,7 @@ current icon unchanged for this release.
 
 The retained icon is not licensed under MPL/GPL/ISC or any software license
 in this repository. No permission or redistribution right for its artwork was
-established by this task. Its inclusion is not a claim of ownership by LunarX
-Studios and does not establish Capcom approval. **WARN_ICON_RIGHTS_UNRESOLVED**.
+established by this task. Its inclusion is not a claim of ownership by JJ(João) and does not establish Capcom approval. **WARN_ICON_RIGHTS_UNRESOLVED**.
 
 ## 11. Port identity and forks
 
@@ -208,9 +207,8 @@ component's license.
 
 Required upstream copyright/license notices must be preserved. Modified
 versions should accurately identify themselves as modified forks and should
-not falsely claim to be the original LunarX Studios release.
+not falsely claim to be the original JJ(João) release.
 
-The software licenses in this repository do not grant rights to use LunarX
-Studios branding in a misleading way or to imply endorsement of a fork.
+The software licenses in this repository do not grant rights to use JJ(João) branding in a misleading way or to imply endorsement of a fork.
 
 See `PORT_NOTICE.md` and `THIRD_PARTY_NOTICES.md`.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* Compile only: compare GCC default TPIDR_EL0 to devkitA64 -mtp=soft.
  * This is never linked into the game NRO and is never run on Switch.
  */

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+# Nintendo Switch port-specific contributions by JJ(João).
 """Compile the actual Horizon HostMemory and Mem::free_in_heap with mock SVCs.
 The kernel-resource limit is simulated; this is not physical Switch validation.
 """

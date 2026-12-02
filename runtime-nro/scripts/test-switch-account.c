@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL-2.0: test the actual AccountUid wrapper with deterministic fake IDs. */
 #include <switch.h>
 #include <assert.h>

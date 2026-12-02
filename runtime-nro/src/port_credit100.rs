@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 //! Factual attribution only. No gameplay, account data or filesystem policy.
 use std::sync::atomic::{AtomicBool, Ordering};
-pub const PORT_CREDIT: &str = "Devil May Cry 4 Refrain — Nintendo Switch port by LunarX Studios; Runtime based on touchHLE; Lead developer: João Davi";
+pub const PORT_CREDIT: &str = "Devil May Cry 4 Refrain — Nintendo Switch port by JJ(João); Runtime based on touchHLE; Lead developer: JJ(João)";
 pub const SESSION_HEADER: [&str; 5] = [
     "PORT_PROJECT: Devil May Cry 4 Refrain — Nintendo Switch Port",
-    "PORT_PUBLISHER: LunarX Studios",
-    "LEAD_DEVELOPER: João Davi",
+    "PORT_PUBLISHER: JJ(João)",
+    "LEAD_DEVELOPER: JJ(João)",
     "RUNTIME_BASE: touchHLE",
-    "VERSION: 2.0.0",
+    "VERSION: 1.0.0",
 ];
 pub fn emit_once(guard: &AtomicBool, mut write: impl FnMut(&str)) {
     if guard.swap(true, Ordering::Relaxed) { return; }
@@ -23,6 +23,6 @@ pub fn emit_once(guard: &AtomicBool, mut write: impl FnMut(&str)) {
         emit_once(&guard, |s| lines.push(s.to_owned()));
         emit_once(&guard, |s| lines.push(s.to_owned()));
         assert_eq!(lines, SESSION_HEADER);
-        assert!(PORT_CREDIT.contains("LunarX Studios") && PORT_CREDIT.contains("touchHLE") && PORT_CREDIT.contains("João Davi"));
+        assert!(PORT_CREDIT.contains("JJ(João)") && PORT_CREDIT.contains("touchHLE") && PORT_CREDIT.contains("JJ(João)"));
     }
 }

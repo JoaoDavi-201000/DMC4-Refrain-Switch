@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+// Nintendo Switch port-specific contributions by JJ(João).
 /* MPL-2.0. Host fixture for production connection state and FFI layout. */
 #define DMC4_INPUT_TEST
 #include "../src/switch_input.c"

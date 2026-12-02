@@ -20,10 +20,7 @@ export TMPDIR="$DMC4_WORK_ROOT/tmp"
 work="$DMC4_WORK_ROOT/portlib-sources"
 mkdir -p "$TMPDIR" "$work" "$PORTLIBS_PREFIX/include" "$PORTLIBS_PREFIX/lib"
 # These trees already contain the original applied Switch patches.
-for name in SDL2-2.28.5 openal-soft-1.21.1; do
-    [[ ! -e "$work/$name" ]] || { echo "Use a fresh portlib-sources directory to prevent source mixing" >&2;exit 1; }
-    cp -a "$support/native-sources/$name" "$work/"
-done
+python3 "$support/materialize-native-sources.py" "$work"
 cd "$work/SDL2-2.28.5"
 bash ./configure --prefix="$PORTLIBS_PREFIX" --host=aarch64-none-elf \
     --disable-shared --enable-static --enable-audio --enable-joystick \

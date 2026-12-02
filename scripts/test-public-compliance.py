@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+# Nintendo Switch port-specific contributions by JJ(João).
 """Negative cases for the actual public validator. No source or console mutation.
 The minimal fixtures intentionally stop before correspondence checks; the full
 positive source/ZIP validation is performed separately on the real release.

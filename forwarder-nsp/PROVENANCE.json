@@ -5,12 +5,50 @@
   "packer_derived_format_source": "Sphaira sphaira/source/owo.cpp",
   "packer_license": "GPL-3.0-only",
   "local_modifications": [
-    "notice DMC4R-SW-2.0.0",
+    "notice DMC4R-SW-1.0.0",
     "exact Title ID and installed npdmtool field compatibility",
     "root-only deterministic packer and independent verifier",
     "canonical same-directory NRO target"
   ],
-  "physical_test": "NOT_RUN",
-  "publisher": "LunarX Studios",
-  "visible_version": "2.0.0"
+  "physical_test": "VALIDATED_BY_DEVELOPER",
+  "publisher": "JJ(João)",
+  "visible_version": "1.0.0",
+  "distributed_nsp": {
+    "filename": "Devil May Cry 4 Refrain [0522F0E08930C000][v0][Base].nsp",
+    "bytes": 297176,
+    "sha256": "d6d9310805ccab8aa919a13492ea73a6b5e1053fcd02c20c2160362a3de3eab7",
+    "distribution": "Installation ZIP only",
+    "origin": "Developer-supplied tested forwarder",
+    "pfs0_and_nca_content_hashes_verified": true,
+    "encrypted_metadata_independently_verified": false,
+    "contents": [
+      {
+        "name": "06d169c8fc9abc540d41a36b7c1b98a2.cnmt.nca",
+        "bytes": 4096,
+        "sha256": "06d169c8fc9abc540d41a36b7c1b98a25bb6b749aefe9cbb176c5be6ca261a1e"
+      },
+      {
+        "name": "3623cf5080e804748e37b7281771f1c3.nca",
+        "bytes": 125440,
+        "sha256": "3623cf5080e804748e37b7281771f1c3d85796eb392babd158ac861a9d74374b"
+      },
+      {
+        "name": "6970825700452a0485c0c45acc94c4c4.nca",
+        "bytes": 167424,
+        "sha256": "6970825700452a0485c0c45acc94c4c4008bdfeb9e568a7cd3f582f47a0c428a"
+      }
+    ]
+  },
+  "hardware_validation": {
+    "status": "VALIDATED_BY_DEVELOPER",
+    "date": "2026-12-02",
+    "platform": "Nintendo Switch physical hardware",
+    "reported_by": "JJ(João)",
+    "game_functional": true,
+    "nsp_functional": true,
+    "evidence": "Developer confirmation; not an independently executed console test",
+    "nro_sha256": "b74baf6ad83f73ad092a9eb775e2e1b73785509c1374c6839cdcddce4f3002a9",
+    "nsp_sha256": "d6d9310805ccab8aa919a13492ea73a6b5e1053fcd02c20c2160362a3de3eab7"
+  },
+  "source_correspondence_note": "Existing ISC loader and GPL packer sources are retained. The supplied NSP was not rebuilt or decrypted in this packaging operation; the exact build provenance of its encrypted contents has not been independently established."
 }

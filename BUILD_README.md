@@ -1,19 +1,6 @@
-# Release 2.0.0 — focused startup/menu polish
+# Build the Nintendo Switch port — 1.0.0
 
-Baseline: exact final1.5.0 source archive SHA256
-705de3ce9ddad284d9993d1ef8ecba53a5f360f12c589efc2e773deb7a0552dd.
-Every launch asks13Hz(original76ms mission branch) or26Hz(existing38ms patch).
-No persisted preference, guest clock/audio/menu timer changes. The host-only
-screen uses the existing font, cursor motion and GLES arrow, then drains input
-and waits for neutral controls before guest execution. Root title B is consumed
-only at state7/scene4. Initial autosave state1/scene20 owns a guarded Ui
-pointer; fade/transition disable it, message/draw progress no longer invalidates
-its cursor epoch. A remains raw UIKit cursor click; existing B No route remains.
-See README_INSTALL_2.0.0_PT-BR.md. Physical validation pending.
-
-# Build the Nintendo Switch port — 2.0.0
-
-Port project/publisher: LunarX Studios. Lead developer: João Davi.
+Port project/publisher: JJ(João). Lead developer: João Davi.
 Runtime base: touchHLE. This is port source, not Capcom's original game source.
 
 ## Environment
@@ -32,13 +19,14 @@ All build/cache/temp directories can remain outside the public source tree.
 
 ```bash
 export DMC4_WORK_ROOT="$PWD/.build"
+# Set DMC4_RUST_INSTALLED to the pinned private installation from MANUAL.md.
 export DMC4_SWITCH_PORTLIBS="$DMC4_WORK_ROOT/switch-portlibs"
 export DMC4_SWITCH_BOOST_INCLUDE="$DMC4_WORK_ROOT/boost_1_81_0"
 mkdir -p "$DMC4_SWITCH_BOOST_INCLUDE"
 tar -xzf third-party-source/boost-1.81.0-exact-headers.tar.gz -C "$DMC4_SWITCH_BOOST_INCLUDE"
 export DMC4_RUST_TOOLCHAIN="$DMC4_WORK_ROOT/rust-toolchain-isolated"
 python3 runtime-nro/scripts/prepare-owned-rust.py \
-  --installed "$RUSTUP_HOME/toolchains/nightly-x86_64-unknown-linux-gnu" \
+  --installed "${DMC4_RUST_INSTALLED:-$RUSTUP_HOME/toolchains/nightly-x86_64-unknown-linux-gnu}" \
   --destination "$DMC4_RUST_TOOLCHAIN"
 export DMC4_SWITCH_PORTLIBS="$DMC4_WORK_ROOT/third_party/switch-portlibs"
 bash runtime-nro/build-support/build-portlibs.sh
@@ -67,13 +55,12 @@ bash forwarder-nsp/build-loader.sh
 python3 forwarder-nsp/build_nsp.py --build-dir "$DMC4_FORWARDER_BUILD" --keys "$DMC4_LOCAL_KEYS" --output "$DMC4_WORK_ROOT/forwarder.nsp"
 ```
 
-Keep keys private. Title ID0522F0E08930C000, version2.0.0, selected-account
+Keep keys private. Title ID0522F0E08930C000, version1.0.0, selected-account
 behavior and target sdmc:/switch/dmc4-refrain/Devil_May_Cry_4_Refrain.nro remain
 fixed. Loader source is ISC; Sphaira-derived packer/reference code is
 GPL-3.0-only; independently original utilities retain their declared grants.
 Cryptography is a packer build dependency and is not embedded in the NSP.
-The exact package version used and GPL-3.0-only packer provenance are recorded
-with the release evidence; install Python cryptography before invoking it.
+The packer provenance is recorded in forwarder-nsp/PROVENANCE.json. Install Python cryptography in a private build environment before invoking the packer. The supplied release NSP is preserved byte-for-byte; it was not rebuilt during packaging.
 
 ## Tests and publication
 
@@ -81,7 +68,7 @@ Run the full runtime Rust suite with a privately supplied DMC4_TEST_IPA,
 native logger/account/handoff/SDK-exit/save/decoder/JIT/memory suites, NRO/NSP
 readers and scripts/validate-public-compliance.py before packaging. The private
 IPA must not enter any artifact. Run the consistency validator against the
-source ZIP and the identical website LICENSE.md copy. Source manifest and exact
+source ZIP; use the website LICENSE.md comparison only when a website copy exists. Source manifest and exact
 binary/archive hashes are in the external release manifest, avoiding an
 impossible self-referential ZIP hash.
 
@@ -92,13 +79,11 @@ Show Hidden may reveal it. No global Sphaira configuration is included.
 See LICENSE.md, PORT_NOTICE.md, THIRD_PARTY_NOTICES.md and LICENSES/.
 WARN_ICON_RIGHTS_UNRESOLVED: the user elected to retain the existing icon;
 software licenses grant no artwork permission. No Capcom affiliation/approval
-is asserted. This compliance build has not been physically retested.
+is asserted. Release 1.0.0 was tested and validated on real Nintendo Switch hardware by the developer, JJ(João), on 2026-12-02. The developer confirmed the game works and the supplied NSP forwarder is functional. The NRO and NSP are delivered in the installation ZIP. The source archive contains the corresponding runtime source and retained forwarder build sources, not the compiled NSP. Future changes should receive their own regression checks.
 
 ## Exact external sources
 
-The sanitized SDL/OpenAL trees and the existing build-support/build-portlibs.sh
-already provide the actual compiled native sources and configure options. The
-additional source archives duplicate those sources for easy redistribution;
+The exact SDL/OpenAL source archives are verified and materialized by build-support/build-portlibs.sh into the external build directory. The source archives are the single authoritative copy;
 the vendor/SDL2.26.4 tree is preserved independently. GCC16.1.0 (including
 libgcc/libstdc++) and the exact owned Rust library snapshot are included in
 third-party-source/, with hashes in COMPILER_RUNTIME_SOURCES.json. devkitPro

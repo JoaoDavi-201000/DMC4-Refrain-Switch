@@ -95,7 +95,7 @@ pub fn initialize_switch_log(directory: &Path) -> Result<PathBuf, String> {
         // Native startup owns this file for the whole session. Horizon can
         // reject a second writable handle even though the first writer works.
         // Do not create an unused Rust BufWriter on the same SD file.
-        let result=session_line_checked("R00_START: DMC4R-SW-2.0.0 durable logger initialization",true);
+        let result=session_line_checked("R00_START: DMC4R-SW-1.0.0 durable logger initialization",true);
         if result!=0 {return Err(format!("Cannot persist native startup log: SDK errno={result}"));}
         let result=session_line_checked("R01_LOG_NATIVE_HANDOFF: one native writer; Rust append ready",true);
         if result!=0 {return Err(format!("Cannot persist native log handoff: SDK errno={result}"));}
@@ -107,7 +107,7 @@ pub fn initialize_switch_log(directory: &Path) -> Result<PathBuf, String> {
     {
     let mut file=OpenOptions::new().append(true).open(&path).map_err(|e|format!("Cannot append latest.log: {e}"))?;
     let initial=file.metadata().map_err(|e|e.to_string())?.len() as usize;
-    let header = b"R00_START: DMC4R-SW-2.0.0 durable logger initialization\n";
+    let header = b"R00_START: DMC4R-SW-1.0.0 durable logger initialization\n";
     file.write_all(header).and_then(|_| file.flush()).and_then(|_| file.sync_data())
         .map_err(|e| format!("Cannot persist startup log: {e}"))?;
     RUN_LOG.set(Mutex::new(RunLog { file:BufWriter::with_capacity(8192,file), bytes: initial+header.len(),last_flush:Instant::now() })).map_err(|_| "Run log already initialized")?;

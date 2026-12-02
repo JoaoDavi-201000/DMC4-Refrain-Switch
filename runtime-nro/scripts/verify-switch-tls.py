@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# Nintendo Switch port-specific source; developed under the LunarX Studios project identity.
+# Nintendo Switch port-specific contributions by JJ(João).
 """Reject the Candidate001 TLS ABI regression in a real AArch64 ELF.
 Uses only Python stdlib; scan executable sections on instruction boundaries.
 """
